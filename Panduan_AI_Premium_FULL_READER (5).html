@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07070f">
+<title>Panduan Lengkap AI Premium 2025 — Full Access</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070f;--s1:#0f0f1c;--s2:#161625;--card:#1c1c2e;--hover:#22223a;
+  --a1:#7c6ff7;--a2:#06d6c9;--a3:#ff6b9d;--gold:#ffd166;--green:#06d6a0;
+  --t1:#f0f0fa;--t2:#a0a0c0;--t3:#606080;
+  --border:rgba(124,111,247,0.18);--glow:rgba(124,111,247,0.12);
+  --sidebar:260px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden;-webkit-text-size-adjust:100%}
+/* Touch targets minimum 44px */
+button,a{min-height:44px;display:inline-flex;align-items:center}
+.nav-item{min-height:44px}
+/* iPhone notch support */
+.topbar{padding-top:max(0px,var(--safe-top));height:calc(56px + var(--safe-top))}
+.sidebar{padding-top:max(0px,var(--safe-top))}
+.main{padding-top:calc(56px + var(--safe-top))}
+.ch-nav-bottom{padding-bottom:max(32px, calc(20px + var(--safe-bottom)))}
+/* Smooth touch scrolling */
+.sidebar-nav,.rm-body,.main{-webkit-overflow-scrolling:touch}
+/* Prevent text selection on UI elements */
+.nav-item,.topbar,.rm-topbar,.rm-controls{user-select:none;-webkit-user-select:none}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--a1);border-radius:3px}
+
+/* ── PROGRESS BAR ── */
+#progressBar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2));z-index:9999;width:0%;transition:width .15s}
+
+/* ── LAYOUT ── */
+.app{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar);flex-shrink:0;
+  background:var(--s1);border-right:1px solid var(--border);
+  position:fixed;top:0;left:0;bottom:0;
+  display:flex;flex-direction:column;
+  overflow:hidden;z-index:500;
+  transition:transform .3s;
+}
+.sidebar-header{
+  padding:20px 20px 16px;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.logo{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--a1);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:4px}
+.logo-sub{font-size:11px;color:var(--t3)}
+.sidebar-progress{margin:12px 0 0;background:var(--s2);border-radius:6px;height:4px;overflow:hidden}
+.sidebar-progress-fill{height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));width:0%;transition:width .3s}
+.progress-label{font-size:10px;color:var(--t3);margin-top:6px;font-family:'JetBrains Mono',monospace}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 0}
+.sidebar-nav::-webkit-scrollbar{width:3px}
+.sidebar-nav::-webkit-scrollbar-thumb{background:var(--border)}
+.nav-section-title{font-size:10px;letter-spacing:2px;color:var(--t3);text-transform:uppercase;padding:12px 20px 6px;font-family:'JetBrains Mono',monospace}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 20px;cursor:pointer;
+  transition:all .2s;border:none;background:none;width:100%;text-align:left;
+  position:relative;
+}
+.nav-item:hover{background:rgba(255,255,255,.04);color:var(--t1)}
+.nav-item.active{background:var(--glow);color:var(--a1)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--a1);border-radius:0 2px 2px 0}
+.nav-item.done .nav-num{background:var(--green);color:#111}
+.nav-num{
+  width:24px;height:24px;border-radius:7px;
+  background:var(--s2);color:var(--t3);
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .2s;
+}
+.nav-item.active .nav-num{background:var(--a1);color:#fff}
+.nav-label{font-size:12px;font-weight:500;color:var(--t2);line-height:1.3;flex:1}
+.nav-item.active .nav-label{color:var(--a1);font-weight:600}
+.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);flex-shrink:0}
+.sidebar-footer p{font-size:11px;color:var(--t3);line-height:1.6}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:fixed;top:0;left:var(--sidebar);right:0;
+  height:56px;background:rgba(7,7,15,.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;z-index:400;
+}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.menu-toggle{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--t2);cursor:pointer;font-size:16px;display:none;transition:all .2s}
+.menu-toggle:hover{border-color:var(--a1);color:var(--a1)}
+.chapter-crumb{font-size:13px;color:var(--t2)}
+.chapter-crumb span{color:var(--a1);font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.read-time{font-size:12px;color:var(--t3);font-family:'JetBrains Mono',monospace}
+.font-btns{display:flex;gap:4px}
+.font-btn{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:4px 10px;color:var(--t2);cursor:pointer;font-size:12px;transition:all .2s}
+.font-btn:hover{border-color:var(--a1);color:var(--a1)}
+.theme-btn{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:6px 12px;color:var(--t2);cursor:pointer;font-size:12px;transition:all .2s}
+.theme-btn:hover{border-color:var(--a1);color:var(--a1)}
+
+/* ── MAIN CONTENT ── */
+.main{margin-left:var(--sidebar);padding-top:56px;min-height:100vh;display:flex;flex-direction:column}
+.chapter-view{display:none;flex:1}
+.chapter-view.active{display:block}
+
+/* ── COVER PAGE ── */
+.cover-page{
+  min-height:calc(100vh - 56px);
+  display:flex;align-items:center;justify-content:center;
+  padding:60px 40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cover-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.3;pointer-events:none}
+.co1{width:500px;height:500px;background:var(--a1);top:-100px;left:-100px;animation:pulse 5s ease-in-out infinite}
+.co2{width:400px;height:400px;background:var(--a2);bottom:-100px;right:-100px;animation:pulse 5s 2s ease-in-out infinite}
+.cover-inner{position:relative;z-index:1;max-width:700px}
+.cover-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,111,247,.15);border:1px solid rgba(124,111,247,.4);border-radius:30px;padding:8px 20px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--a1);text-transform:uppercase;margin-bottom:32px}
+.cover-badge .pulse-dot{width:6px;height:6px;background:var(--a2);border-radius:50%;animation:blink 1.5s infinite}
+.cover-h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,80px);font-weight:900;line-height:1.05;margin-bottom:24px}
+.g1{background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cover-sub{font-size:17px;color:var(--t2);line-height:1.8;margin-bottom:48px;max-width:560px;margin-left:auto;margin-right:auto}
+.cover-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:48px}
+.cstat .n{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:700;color:var(--a2);display:block;line-height:1}
+.cstat .l{font-size:11px;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.start-btn{background:linear-gradient(135deg,var(--a1),var(--a2));border:none;border-radius:14px;padding:18px 44px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(124,111,247,.4)}
+.cover-note{font-size:13px;color:var(--t3);margin-top:20px}
+
+/* ── CHAPTER CONTENT ── */
+.ch-content{max-width:740px;margin:0 auto;padding:60px 40px 80px}
+.ch-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--a1);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ch-tag::after{content:'';flex:1;height:1px;background:var(--border)}
+.ch-h1{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.15;margin-bottom:12px}
+.ch-sub{font-size:17px;color:var(--a2);font-style:italic;margin-bottom:40px;line-height:1.5}
+.ch-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:32px 0}
+.ch-p{font-size:16px;color:var(--t2);line-height:1.9;margin-bottom:20px}
+.ch-p strong{color:var(--t1)}
+.ch-p em{color:var(--a3)}
+.ch-h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--t1);margin:40px 0 16px;display:flex;align-items:center;gap:12px}
+.ch-h2::before{content:'';width:4px;height:24px;background:linear-gradient(180deg,var(--a1),var(--a2));border-radius:2px;flex-shrink:0}
+.ch-h3{font-size:16px;font-weight:700;color:var(--a1);margin:24px 0 12px;letter-spacing:.5px}
+.ch-quote{
+  background:rgba(124,111,247,.07);border-left:3px solid var(--a1);
+  border-radius:0 14px 14px 0;padding:20px 24px;
+  font-style:italic;font-size:16px;color:var(--t1);
+  margin:28px 0;line-height:1.8;
+  position:relative;
+}
+.ch-quote::before{content:'"';font-family:'Playfair Display',serif;font-size:60px;color:var(--a1);opacity:.2;position:absolute;top:-8px;left:16px;line-height:1}
+.ch-box{background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:24px;margin:24px 0}
+.ch-box.green{background:rgba(6,214,160,.06);border-color:rgba(6,214,160,.25)}
+.ch-box.gold{background:rgba(255,209,102,.06);border-color:rgba(255,209,102,.25)}
+.ch-box.red{background:rgba(255,107,157,.06);border-color:rgba(255,107,157,.25)}
+.ch-box.blue{background:rgba(6,214,201,.06);border-color:rgba(6,214,201,.25)}
+.box-title{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.box-title.green{color:var(--green)}
+.box-title.gold{color:var(--gold)}
+.box-title.red{color:var(--a3)}
+.box-title.blue{color:var(--a2)}
+.ch-list{list-style:none;padding:0}
+.ch-list li{font-size:15px;color:var(--t2);padding:8px 0;display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.6}
+.ch-list li:last-child{border-bottom:none}
+.ch-list li .icon{flex-shrink:0;margin-top:1px;font-size:14px}
+.ch-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
+.ch-table th{background:var(--s2);padding:12px 16px;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--border)}
+.ch-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--t2);vertical-align:top;line-height:1.5}
+.ch-table td strong{color:var(--t1)}
+.ch-table tr:last-child td{border-bottom:none}
+.ch-table tr:hover td{background:rgba(255,255,255,.02)}
+.ch-highlight{background:linear-gradient(135deg,rgba(124,111,247,.08),rgba(6,214,201,.08));border:1px solid var(--border);border-radius:14px;padding:24px;margin:28px 0;text-align:center}
+.ch-highlight .big{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--t1);margin-bottom:8px}
+.ch-highlight .small{font-size:14px;color:var(--t3)}
+.craft-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}
+@media(max-width:600px){.craft-row{grid-template-columns:repeat(3,1fr)}}
+.craft-card{background:rgba(255,107,157,.08);border:1px solid rgba(255,107,157,.2);border-radius:12px;padding:16px;text-align:center}
+.craft-letter{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--a3);display:block;line-height:1}
+.craft-word{font-size:13px;font-weight:700;color:var(--t1);display:block;margin:6px 0 4px}
+.craft-desc{font-size:11px;color:var(--t3);line-height:1.4}
+.tool-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:20px 0}
+.tool-card{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px;transition:all .2s;cursor:default}
+.tool-card:hover{border-color:var(--a2);transform:translateY(-2px)}
+.tool-card .tc-name{font-size:15px;font-weight:700;color:var(--t1);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tool-card .tc-dot{width:8px;height:8px;border-radius:50%}
+.tool-card .tc-desc{font-size:12px;color:var(--t3);line-height:1.5}
+.tip-label{display:inline-block;background:rgba(124,111,247,.15);color:var(--a1);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+.week-plan{margin:20px 0}
+.week-block{margin-bottom:16px;background:var(--s2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.week-block-header{padding:14px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.week-block-header:hover{background:rgba(255,255,255,.03)}
+.wb-badge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;flex-shrink:0}
+.wb-title{font-size:15px;font-weight:700;color:var(--t1);flex:1}
+.wb-sub{font-size:12px;color:var(--t3)}
+.wb-toggle{font-size:18px;color:var(--t3);transition:transform .2s}
+.week-block.open .wb-toggle{transform:rotate(90deg)}
+.wb-days{display:none;padding:0 18px 14px}
+.week-block.open .wb-days{display:block}
+.wb-day{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:13px;color:var(--t2);line-height:1.5;align-items:flex-start}
+.wb-day:last-child{border-bottom:none}
+.wb-dn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--a1);flex-shrink:0;margin-top:2px;min-width:24px}
+.case-block{background:var(--s2);border:1px solid var(--border);border-radius:16px;padding:28px;margin:20px 0;transition:border-color .2s}
+.case-block:hover{border-color:var(--a1)}
+.case-block-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.case-emoji-box{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.case-results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:16px}
+.case-result-item{background:var(--card);border-radius:10px;padding:12px}
+.cri-label{font-size:10px;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.cri-val{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--a2)}
+
+/* ── NAV BOTTOM ── */
+.ch-nav-bottom{border-top:1px solid var(--border);padding:32px 40px;display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:740px;margin:0 auto}
+.ch-nav-btn{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:14px 24px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--t2)}
+.ch-nav-btn:hover{border-color:var(--a1);color:var(--a1);background:var(--glow)}
+.ch-nav-btn:disabled{opacity:.3;cursor:default}
+.ch-nav-btn:disabled:hover{border-color:var(--border);color:var(--t2);background:var(--s2)}
+.ch-page-info{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t3);text-align:center}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--card);border:1px solid var(--a1);border-radius:12px;padding:14px 20px;font-size:14px;color:var(--t1);z-index:9999;transform:translateY(80px);opacity:0;transition:all .4s;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── LIGHT MODE ── */
+body.light{--bg:#f5f5ff;--s1:#eeeeff;--s2:#e4e4f8;--card:#ffffff;--hover:#f0f0ff;--t1:#1a1a2e;--t2:#444466;--t3:#888899;--border:rgba(124,111,247,.2);--glow:rgba(124,111,247,.08)}
+body.light ::-webkit-scrollbar-track{background:var(--bg)}
+
+/* ── FONT SIZE ── */
+body.fs-lg .ch-p{font-size:18px}
+body.fs-sm .ch-p{font-size:14px}
+
+/* ── OVERLAY ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:490;backdrop-filter:blur(4px)}
+
+/* ══════════════════════════════════════
+   TABLET LANDSCAPE + SMALL LAPTOP
+   (max 1024px)
+══════════════════════════════════════ */
+@media(max-width:1024px){
+  :root{--sidebar:220px}
+  .ch-content{max-width:100%;padding:48px 32px 72px}
+  .ch-nav-bottom{padding:28px 32px}
+  .tool-cards{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .craft-row{gap:8px}
+  .case-results-grid{grid-template-columns:repeat(2,1fr)}
+  .topbar-right .read-mode-btn span{display:none} /* shorten label */
+}
+
+/* ══════════════════════════════════════
+   TABLET PORTRAIT + MOBILE LANDSCAPE
+   (max 900px) — sidebar goes off-screen
+══════════════════════════════════════ */
+@media(max-width:900px){
+  :root{--sidebar:280px}
+  /* Sidebar slides in/out */
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0);box-shadow:8px 0 40px rgba(0,0,0,.5)}
+  .main{margin-left:0}
+  .topbar{left:0;padding:0 16px}
+  .menu-toggle{display:block}
+  .overlay.show{display:block}
+
+  /* Content */
+  .ch-content{padding:36px 24px 64px}
+  .ch-h1{font-size:clamp(24px,5vw,36px)}
+  .ch-sub{font-size:15px}
+  .ch-h2{font-size:20px}
+  .ch-p{font-size:15px;line-height:1.85}
+  .ch-nav-bottom{padding:20px 24px;gap:10px}
+  .ch-nav-btn{padding:12px 16px;font-size:13px}
+
+  /* Tables scroll horizontally */
+  .ch-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* Tracker hidden */
+  .reading-tracker{display:none!important}
+
+  /* Topbar — hide font & theme btns */
+  .topbar-right .font-btns{display:none}
+  .topbar-right .theme-btn{display:none}
+  .topbar-right .read-time{display:none}
+
+  /* Cover page */
+  .cover-page{padding:80px 20px 60px}
+  .cover-stats{gap:24px}
+  .cstat .n{font-size:28px}
+  .hero-btns{flex-direction:column;align-items:center}
+
+  /* CRAFT grid 3 cols on tablet */
+  .craft-row{grid-template-columns:repeat(3,1fr)}
+  .tool-cards{grid-template-columns:repeat(2,1fr)}
+  .case-results-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* Reading mode topbar — scrollable */
+  .rm-topbar{flex-direction:column;height:auto;padding:12px 16px;gap:10px;align-items:flex-start}
+  .rm-controls{flex-wrap:wrap;gap:6px;width:100%}
+  .rm-btn{font-size:11px;padding:5px 10px}
+  .rm-close{margin-left:auto}
+  .rm-content{padding:36px 0 60px}
+  .rm-nav-bottom{padding:16px 20px}
+  .rm-nav-btn{padding:10px 14px;font-size:12px}
+}
+
+/* ══════════════════════════════════════
+   MOBILE PORTRAIT
+   (max 600px) — full phone optimization
+══════════════════════════════════════ */
+@media(max-width:600px){
+  /* Nav crumb shortened */
+  .chapter-crumb{font-size:12px;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* Content tighter */
+  .ch-content{padding:28px 16px 56px}
+  .ch-h1{font-size:clamp(22px,6vw,30px)}
+  .ch-sub{font-size:14px;margin-bottom:28px}
+  .ch-h2{font-size:18px;margin:32px 0 12px}
+  .ch-h3{font-size:14px}
+  .ch-p{font-size:14px;line-height:1.8;margin-bottom:16px}
+  .ch-quote{font-size:14px;padding:14px 16px}
+  .ch-box{padding:16px}
+  .ch-list li{font-size:13px;padding:7px 0}
+  .ch-highlight .big{font-size:20px}
+  .ch-highlight .small{font-size:13px}
+  .ch-divider{margin:24px 0}
+
+  /* Nav bottom stacks */
+  .ch-nav-bottom{flex-direction:column;align-items:stretch;gap:10px;padding:16px}
+  .ch-nav-btn{justify-content:center;padding:14px}
+  .ch-page-info{order:-1}
+
+  /* Cover page */
+  .cover-page{padding:72px 16px 48px}
+  .cover-stats{gap:16px}
+  .cstat .n{font-size:24px}
+  .cstat .l{font-size:10px}
+  .start-btn{font-size:15px;padding:16px 28px;width:100%;justify-content:center}
+
+  /* Tables */
+  .ch-table{font-size:12px}
+  .ch-table th,.ch-table td{padding:10px 12px}
+
+  /* CRAFT 2 cols */
+  .craft-row{grid-template-columns:repeat(2,1fr);gap:8px}
+  .craft-letter{font-size:24px}
+  .craft-word{font-size:11px}
+  .craft-desc{font-size:10px}
+
+  /* Tool cards single col */
+  .tool-cards{grid-template-columns:1fr}
+
+  /* Case results 1 col */
+  .case-results-grid{grid-template-columns:repeat(2,1fr)}
+  .case-block{padding:20px}
+
+  /* Week block */
+  .wb-title{font-size:14px}
+  .wb-day{font-size:12px}
+
+  /* Sidebar wider on small phone */
+  :root{--sidebar:88vw}
+
+  /* Reading mode */
+  .rm-content{padding:28px 0 48px}
+  .rm-content .ch-h1{font-size:clamp(20px,5vw,28px)}
+  .rm-content .ch-p{font-size:15px!important;line-height:1.85}
+  .rm-panel.rm-w-narrow .rm-content,
+  .rm-panel.rm-w-normal .rm-content,
+  .rm-panel.rm-w-wide .rm-content{max-width:100%}
+  .rm-body{padding:0 16px}
+  .rm-controls{gap:4px}
+  .rm-sep{display:none}
+  .rm-logo{font-size:10px}
+}
+
+/* ══════════════════════════════════════
+   VERY SMALL PHONES (max 380px)
+══════════════════════════════════════ */
+@media(max-width:380px){
+  .ch-content{padding:24px 14px 48px}
+  .ch-h1{font-size:20px}
+  .topbar{padding:0 12px}
+  .read-mode-btn{padding:5px 8px;font-size:11px}
+}
+
+/* ── READING TRACKER ── */
+.reading-tracker{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:800;display:flex;flex-direction:column;gap:6px;align-items:center}
+.rt-dot{width:8px;height:8px;border-radius:50%;background:var(--t3);cursor:pointer;border:none;transition:all .25s}
+.rt-dot.active{background:var(--a1);transform:scale(1.5)}
+.rt-dot:hover{background:var(--a1)}
+
+/* ── READING MODE ── */
+.read-mode-btn{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:6px 12px;color:var(--t2);cursor:pointer;font-size:12px;transition:all .2s;display:flex;align-items:center;gap:6px}
+.read-mode-btn:hover{border-color:var(--a1);color:var(--a1)}
+.read-mode-btn.active{background:var(--a1);border-color:var(--a1);color:#fff}
+
+/* Reading mode panel */
+.rm-panel{
+  position:fixed;inset:0;z-index:2000;
+  background:var(--rm-bg,#1a1612);
+  display:none;flex-direction:column;
+  transition:background .3s;
+}
+.rm-panel.open{display:flex}
+
+.rm-topbar{
+  height:52px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;border-bottom:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+}
+.rm-logo{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.3);text-transform:uppercase}
+.rm-controls{display:flex;align-items:center;gap:8px}
+.rm-btn{background:none;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:5px 12px;color:rgba(255,255,255,.5);cursor:pointer;font-size:12px;font-family:inherit;transition:all .2s}
+.rm-btn:hover{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.9)}
+.rm-btn.active{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.rm-sep{width:1px;height:20px;background:rgba(255,255,255,.1)}
+.rm-close{background:none;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 14px;color:rgba(255,255,255,.6);cursor:pointer;font-size:13px;font-family:inherit;transition:all .2s}
+.rm-close:hover{background:rgba(255,255,255,.08);color:#fff}
+
+.rm-body{flex:1;overflow-y:auto;padding:0 24px}
+.rm-body::-webkit-scrollbar{width:4px}
+.rm-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:2px}
+
+.rm-content{max-width:680px;margin:0 auto;padding:56px 0 80px}
+
+/* Reading mode typography — serif warm */
+.rm-content .ch-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:16px;color:rgba(255,255,255,.3)}
+.rm-content .ch-tag::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.rm-content .ch-h1{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.15;margin-bottom:12px}
+.rm-content .ch-sub{font-style:italic;font-size:17px;margin-bottom:40px;line-height:1.6}
+.rm-content .ch-divider{height:1px;margin:32px 0;background:rgba(255,255,255,.08)}
+.rm-content .ch-p{line-height:2;margin-bottom:22px}
+.rm-content .ch-h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin:44px 0 16px;display:flex;align-items:center;gap:12px}
+.rm-content .ch-h3{font-size:15px;font-weight:700;margin:24px 0 10px;letter-spacing:.5px}
+.rm-content .ch-quote{border-radius:0 12px 12px 0;padding:18px 22px;font-style:italic;font-size:17px;margin:28px 0;line-height:1.8;position:relative}
+.rm-content .ch-quote::before{content:'"';font-family:'Playfair Display',serif;font-size:56px;opacity:.15;position:absolute;top:-8px;left:14px;line-height:1}
+.rm-content .ch-box{border-radius:12px;padding:22px;margin:22px 0}
+.rm-content .ch-highlight{border-radius:12px;padding:22px;margin:28px 0;text-align:center}
+
+/* Theme variants */
+.rm-panel.rm-dark{--rm-bg:#111118;--rm-t1:#e8e8f0;--rm-t2:#9090b0;--rm-t3:#505070;--rm-border:rgba(255,255,255,.07)}
+.rm-panel.rm-sepia{--rm-bg:#1c1710;--rm-t1:#e8dcc8;--rm-t2:#a09070;--rm-t3:#6a5a40;--rm-border:rgba(230,210,170,.1)}
+.rm-panel.rm-paper{--rm-bg:#f8f4ed;--rm-t1:#2c2416;--rm-t2:#5a4a32;--rm-t3:#9a8a72;--rm-border:rgba(0,0,0,.1)}
+.rm-panel.rm-night{--rm-bg:#080b10;--rm-t1:#c8d8e8;--rm-t2:#7888a0;--rm-t3:#485868;--rm-border:rgba(100,140,200,.1)}
+
+.rm-panel{color:var(--rm-t1,#e8e8f0)}
+.rm-content .ch-p{color:var(--rm-t2,#9090b0)}
+.rm-content .ch-p strong{color:var(--rm-t1,#e8e8f0)}
+.rm-content .ch-h1,.rm-content .ch-h2{color:var(--rm-t1,#e8e8f0)}
+.rm-content .ch-h3{color:var(--rm-t1,#e8e8f0)}
+.rm-content .ch-sub{color:var(--rm-t3,#505070)}
+.rm-content .ch-quote{background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);color:var(--rm-t1,#e8e8f0)}
+.rm-panel.rm-paper .rm-content .ch-quote{background:rgba(0,0,0,.04);border-left-color:rgba(0,0,0,.2)}
+.rm-content .ch-box{background:rgba(255,255,255,.04);border:1px solid var(--rm-border,rgba(255,255,255,.07))}
+.rm-panel.rm-paper .rm-content .ch-box{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1)}
+.rm-content .ch-list li{color:var(--rm-t2,#9090b0);border-bottom-color:rgba(255,255,255,.04)}
+.rm-panel.rm-paper .rm-content .ch-list li{border-bottom-color:rgba(0,0,0,.06)}
+.rm-content .ch-highlight{background:rgba(255,255,255,.04);border:1px solid var(--rm-border,rgba(255,255,255,.07))}
+.rm-content .ch-highlight .big{color:var(--rm-t1,#e8e8f0)}
+.rm-content .ch-highlight .small{color:var(--rm-t3,#505070)}
+.rm-content .box-title{color:rgba(255,255,255,.4)!important}
+.rm-panel.rm-paper .rm-content .box-title{color:rgba(0,0,0,.4)!important}
+.rm-content .ch-table th{background:rgba(255,255,255,.04);color:var(--rm-t3);border-bottom-color:var(--rm-border)}
+.rm-panel.rm-paper .rm-content .ch-table th{background:rgba(0,0,0,.06)}
+.rm-content .ch-table td{color:var(--rm-t2);border-bottom-color:rgba(255,255,255,.04)}
+.rm-panel.rm-paper .rm-content .ch-table td{border-bottom-color:rgba(0,0,0,.06)}
+.rm-content .ch-table td strong{color:var(--rm-t1)}
+.rm-content .ch-divider{background:var(--rm-border,rgba(255,255,255,.08))}
+.rm-content .ch-tag{color:var(--rm-t3,#505070)}
+.rm-content .ch-tag::after{background:var(--rm-border,rgba(255,255,255,.08))}
+
+/* RM bottom nav */
+.rm-nav-bottom{border-top:1px solid var(--rm-border,rgba(255,255,255,.07));padding:24px;display:flex;justify-content:space-between;align-items:center;max-width:680px;margin:0 auto;width:100%}
+.rm-nav-btn{background:rgba(255,255,255,.06);border:1px solid var(--rm-border,rgba(255,255,255,.1));border-radius:10px;padding:12px 20px;color:var(--rm-t2,#9090b0);cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:all .2s;display:flex;align-items:center;gap:8px}
+.rm-nav-btn:hover{border-color:rgba(255,255,255,.3);color:var(--rm-t1,#e8e8f0)}
+.rm-panel.rm-paper .rm-nav-btn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12);color:var(--rm-t2)}
+.rm-panel.rm-paper .rm-nav-btn:hover{border-color:rgba(0,0,0,.3);color:var(--rm-t1)}
+.rm-nav-btn:disabled{opacity:.25;cursor:default;pointer-events:none}
+.rm-page-info{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--rm-t3,#505070)}
+
+/* font size for RM */
+.rm-panel.rm-fs-sm .rm-content .ch-p{font-size:15px}
+.rm-panel.rm-fs-md .rm-content .ch-p{font-size:17px}
+.rm-panel.rm-fs-lg .rm-content .ch-p{font-size:19px}
+.rm-panel.rm-fs-xl .rm-content .ch-p{font-size:21px}
+
+/* width */
+.rm-panel.rm-w-narrow .rm-content{max-width:560px}
+.rm-panel.rm-w-normal .rm-content{max-width:680px}
+.rm-panel.rm-w-wide .rm-content{max-width:820px}
+
+/* ── ANIMATIONS ── */
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.35;transform:scale(1.05)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rmIn{from{opacity:0}to{opacity:1}}
+.chapter-view.active .ch-content{animation:fadeIn .4s ease}
+.chapter-view.active .cover-inner{animation:fadeIn .5s ease}
+.rm-panel.open{animation:rmIn .25s ease}
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <span class="logo">AI PREMIUM</span>
+    <span class="logo-sub">Panduan Lengkap 2025 · Edisi Full</span>
+    <div class="sidebar-progress"><div class="sidebar-progress-fill" id="spFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 16 bab dibaca</div>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav"></nav>
+  <div class="sidebar-footer">
+    <p>© 2025 Panduan AI Premium<br>Hak Cipta Dilindungi · Edisi Digital</p>
+  </div>
+</aside>
+
+<!-- OVERLAY for mobile -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="chapter-crumb" id="crumb">Panduan AI Premium · <span>Halaman Utama</span></div>
+  </div>
+  <div class="topbar-right">
+    <span class="read-time" id="readTime">Mulai membaca →</span>
+    <div class="font-btns">
+      <button class="font-btn" onclick="setFont('sm')">A-</button>
+      <button class="font-btn" onclick="setFont('md')">A</button>
+      <button class="font-btn" onclick="setFont('lg')">A+</button>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️ Terang</button>
+    <button class="read-mode-btn" onclick="openReadMode()" id="readModeBtn" title="Mode Baca">📖 Mode Baca</button>
+  </div>
+</div>
+
+<!-- READING MODE PANEL -->
+<div class="rm-panel rm-dark rm-fs-md rm-w-normal" id="rmPanel">
+  <div class="rm-topbar">
+    <div class="rm-logo">Mode Baca · AI Premium 2025</div>
+    <div class="rm-controls">
+      <button class="rm-btn active" id="rmt-dark" onclick="setRMTheme('dark')">🌑 Gelap</button>
+      <button class="rm-btn" id="rmt-sepia" onclick="setRMTheme('sepia')">🌿 Sepia</button>
+      <button class="rm-btn" id="rmt-paper" onclick="setRMTheme('paper')">📄 Kertas</button>
+      <button class="rm-btn" id="rmt-night" onclick="setRMTheme('night')">🌌 Malam</button>
+      <div class="rm-sep"></div>
+      <button class="rm-btn" onclick="setRMFont('sm')">A-</button>
+      <button class="rm-btn active" id="rmfs-md" onclick="setRMFont('md')">A</button>
+      <button class="rm-btn" onclick="setRMFont('lg')">A+</button>
+      <button class="rm-btn" onclick="setRMFont('xl')">A++</button>
+      <div class="rm-sep"></div>
+      <button class="rm-btn" onclick="setRMWidth('narrow')" title="Sempit">⟨⟩</button>
+      <button class="rm-btn active" id="rmw-normal" onclick="setRMWidth('normal')" title="Normal">⟪⟫</button>
+      <button class="rm-btn" onclick="setRMWidth('wide')" title="Lebar">⟪⟪⟫⟫</button>
+      <div class="rm-sep"></div>
+      <button class="rm-close" onclick="closeReadMode()">✕ Keluar</button>
+    </div>
+  </div>
+  <div class="rm-body" id="rmBody">
+    <div class="rm-content" id="rmContent"></div>
+  </div>
+  <div class="rm-nav-bottom">
+    <button class="rm-nav-btn" id="rmPrev" onclick="rmNavigate(-1)">← Sebelumnya</button>
+    <div class="rm-page-info" id="rmPageInfo">— / —</div>
+    <button class="rm-nav-btn" id="rmNext" onclick="rmNavigate(1)">Berikutnya →</button>
+  </div>
+</div>
+
+<!-- READING TRACKER (desktop) -->
+<div class="reading-tracker" id="readingTracker"></div>
+
+<!-- MAIN -->
+<main class="main" id="mainContent"></main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// CHAPTER DATA — ALL 16 CHAPTERS FULL CONTENT
+// ════════════════════════════════════════════════════════
+const chapters = [
+  // ─── COVER ───────────────────────────────────────────
+  {
+    id:'cover', num:'', title:'Beranda', short:'Beranda',
+    readTime:1, icon:'🏠',
+    render:()=>`
+    <div class="cover-page">
+      <div class="cover-orb co1"></div><div class="cover-orb co2"></div>
+      <div class="cover-inner">
+        <div class="cover-badge"><span class="pulse-dot"></span> Full Access · Edisi Premium 2025</div>
+        <h1 class="cover-h1">
+          <span class="g1">Panduan Lengkap</span><br>
+          Memaksimalkan AI<br>
+          <span style="color:var(--gold);font-style:italic">Di Era Digital</span>
+        </h1>
+        <p class="cover-sub">Selamat datang! Kamu mendapatkan akses penuh ke 16 bab panduan AI terlengkap dalam Bahasa Indonesia. Mulai dari dasar hingga mahir — semua ada di sini.</p>
+        <div class="cover-stats">
+          <div class="cstat"><span class="n">16</span><span class="l">Bab Lengkap</span></div>
+          <div class="cstat"><span class="n">50+</span><span class="l">Tips Praktis</span></div>
+          <div class="cstat"><span class="n">5</span><span class="l">Studi Kasus</span></div>
+          <div class="cstat"><span class="n">30</span><span class="l">Hari Action Plan</span></div>
+        </div>
+        <button class="start-btn" onclick="goToChapter(1)">📖 Mulai Membaca Bab 1 →</button>
+        <div class="cover-note">Gunakan menu di kiri untuk navigasi · Progres tersimpan otomatis</div>
+      </div>
+    </div>`
+  },
+  // ─── BAB PENDAHULUAN ──────────────────────────────────
+  {
+    id:'intro', num:'00', title:'Kenapa AI Akan Mengubah Dunia Kerja', short:'Pendahuluan',
+    readTime:5, icon:'🚀',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Pendahuluan</div>
+      <h1 class="ch-h1">Kenapa AI Akan Mengubah Dunia Kerja</h1>
+      <p class="ch-sub">Sebuah peringatan yang perlu kamu dengar sekarang</p>
+      <div class="ch-divider"></div>
+      <p class="ch-p">Bayangkan kamu sedang duduk di kafe favoritmu, menikmati kopi pagi, dan tiba-tiba membaca berita: <em>"Perusahaan X Berhasil Menggantikan 200 Posisi Admin dengan Sistem AI."</em> Kamu mungkin berpikir, "Ah, itu bukan urusanku." Tapi tunggu dulu. Apa pekerjaan kamu sehari-hari?</p>
+      <p class="ch-p">Jika kamu sering membuat laporan, membalas email, membuat konten, menganalisis data, atau mengerjakan tugas yang bersifat rutin — buku ini ditulis khusus untuk kamu.</p>
+      <div class="ch-quote">"AI tidak akan mengambil pekerjaan manusia. Tapi manusia yang menggunakan AI akan mengambil pekerjaan manusia yang tidak menggunakan AI."</div>
+      <h2 class="ch-h2">Kecepatan Adopsi yang Belum Pernah Ada</h2>
+      <p class="ch-p">Kita sedang hidup di salah satu momen paling bersejarah. Revolusi AI bergerak dengan kecepatan yang belum pernah ada sebelumnya:</p>
+      <table class="ch-table">
+        <tr><th>Platform</th><th>Waktu Capai 1 Juta User</th></tr>
+        <tr><td>Netflix</td><td>3,5 Tahun</td></tr>
+        <tr><td>Facebook</td><td>10 Bulan</td></tr>
+        <tr><td>Instagram</td><td>2,5 Bulan</td></tr>
+        <tr><td><strong>ChatGPT</strong></td><td><strong style="color:var(--gold)">5 HARI (!)</strong></td></tr>
+      </table>
+      <h2 class="ch-h2">Data yang Perlu Kamu Tahu</h2>
+      <div class="ch-box green">
+        <div class="box-title green">📊 World Economic Forum 2025</div>
+        <ul class="ch-list">
+          <li><span class="icon">⚠️</span> Lebih dari <strong>85 juta pekerjaan</strong> akan terdampak oleh otomasi dan AI</li>
+          <li><span class="icon">✅</span> Namun, <strong>97 juta pekerjaan BARU</strong> akan tercipta — pekerjaan yang belum ada namanya hari ini</li>
+          <li><span class="icon">💡</span> Pertanyaannya: apakah kamu kehilangan pekerjaan, atau justru mengisi peluang baru?</li>
+        </ul>
+      </div>
+      <h2 class="ch-h2">Siapa yang Paling Diuntungkan?</h2>
+      <p class="ch-p">Orang yang paling diuntungkan oleh AI <strong>bukan</strong> programmer atau ahli teknologi. Melainkan orang yang bisa menggunakan AI sebagai <strong>alat</strong> untuk mempercepat pekerjaan mereka di bidang apapun — desain, menulis, bisnis, pendidikan, pemasaran.</p>
+      <div class="ch-box blue">
+        <div class="box-title blue">🎯 Siapa yang Wajib Membaca Buku Ini?</div>
+        <ul class="ch-list">
+          <li><span class="icon">🌱</span> <strong>Pemula</strong> yang ingin memahami AI dari nol tanpa istilah teknis</li>
+          <li><span class="icon">🎓</span> <strong>Mahasiswa</strong> yang ingin memanfaatkan AI untuk belajar lebih efisien</li>
+          <li><span class="icon">💻</span> <strong>Freelancer</strong> yang ingin melipatgandakan produktivitas dan pendapatan</li>
+          <li><span class="icon">🏪</span> <strong>Pebisnis & UMKM</strong> yang ingin mengefisienkan operasional bisnis</li>
+          <li><span class="icon">💼</span> <strong>Karyawan</strong> yang ingin tetap relevan dan bernilai tinggi</li>
+          <li><span class="icon">🎬</span> <strong>Content Creator</strong> yang ingin menghasilkan konten lebih banyak, lebih cepat</li>
+        </ul>
+      </div>
+      <div class="ch-highlight">
+        <div class="big">Kamu tidak perlu menjadi ahli teknologi.</div>
+        <div class="small">Kamu hanya perlu rasa ingin tahu, kemauan untuk mencoba, dan panduan yang tepat. Buku ini adalah panduan itu.</div>
+      </div>
+    </div>`
+  },
+  // ─── BAB 1 ────────────────────────────────────────────
+  {
+    id:'b1', num:'01', title:'Apa Itu Artificial Intelligence?', short:'Apa Itu AI?',
+    readTime:7, icon:'🤖',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 1</div>
+      <h1 class="ch-h1">Apa Itu Artificial Intelligence?</h1>
+      <p class="ch-sub">Penjelasan sederhana tanpa istilah ribet</p>
+      <div class="ch-divider"></div>
+      <p class="ch-p">Kalau kamu pernah bertanya kepada Google Maps "Jalan mana yang paling cepat?" dan Maps langsung memberikan rute tercepat — selamat, kamu sudah menggunakan AI. Kalau kamu pernah menerima rekomendasi film dari Netflix yang ternyata cocok sekali — itu juga AI.</p>
+      <p class="ch-p"><strong>Artificial Intelligence (AI)</strong> adalah kemampuan komputer untuk melakukan tugas-tugas yang biasanya membutuhkan kecerdasan manusia — seperti memahami bahasa, mengenali pola, membuat keputusan, dan belajar dari pengalaman.</p>
+      <div class="ch-quote">"AI adalah cermin yang belajar dari pengalaman manusia, lalu mencerminkan kemampuan itu kembali — hanya saja jauh lebih cepat dan tanpa lelah."</div>
+      <h2 class="ch-h2">Analogi: AI seperti Murid yang Sangat Rajin</h2>
+      <p class="ch-p">Bayangkan kamu punya murid yang sangat rajin. Kamu memberikannya 10 juta contoh soal matematika beserta jawabannya. Murid ini belajar pola dari setiap soal, menganalisis kesalahan, dan terus memperbaiki dirinya. Setelah belajar jutaan contoh, dia bisa menjawab soal baru yang belum pernah dilihatnya sebelumnya.</p>
+      <p class="ch-p">Itulah cara AI bekerja. AI tidak "berpikir" seperti manusia — ia tidak punya perasaan, intuisi, atau kesadaran. Tapi ia bisa mengenali pola dari data yang sangat banyak.</p>
+      <h2 class="ch-h2">Dari Mana AI "Belajar"?</h2>
+      <div class="ch-box">
+        <div class="box-title blue">⚙️ Cara AI Bekerja (5 Langkah)</div>
+        <ul class="ch-list">
+          <li><span class="icon">1️⃣</span> <strong>Data Masuk</strong> — AI diberikan data dalam jumlah besar (teks, gambar, suara)</li>
+          <li><span class="icon">2️⃣</span> <strong>Pelatihan</strong> — AI mencari pola dan hubungan dalam data melalui proses training</li>
+          <li><span class="icon">3️⃣</span> <strong>Model AI</strong> — Pola yang dipelajari disimpan dalam sebuah "model" — inilah otak AI</li>
+          <li><span class="icon">4️⃣</span> <strong>Prediksi</strong> — Ketika diberi input baru, AI menggunakan model untuk memprediksi output terbaik</li>
+          <li><span class="icon">5️⃣</span> <strong>Feedback</strong> — AI terus belajar dari feedback untuk menjadi lebih akurat</li>
+        </ul>
+      </div>
+      <h2 class="ch-h2">AI, Machine Learning, dan Deep Learning</h2>
+      <div class="ch-box blue">
+        <div class="box-title blue">🏠 Analogi Rumah Besar</div>
+        <ul class="ch-list">
+          <li><span class="icon">🏠</span> <strong>AI</strong> = Konsep kecerdasan buatan (rumah besarnya)</li>
+          <li><span class="icon">🚪</span> <strong>Machine Learning</strong> = Cara AI belajar dari data (salah satu ruang di rumah)</li>
+          <li><span class="icon">🛏</span> <strong>Deep Learning</strong> = Teknik canggih Machine Learning (kamar spesial)</li>
+          <li><span class="icon">💻</span> <strong>ChatGPT, Midjourney, dll</strong> = Produk yang dibangun menggunakan semua ini</li>
+        </ul>
+      </div>
+      <h2 class="ch-h2">Mitos vs Fakta</h2>
+      <table class="ch-table">
+        <tr><th>Mitos</th><th>Fakta</th></tr>
+        <tr><td>AI akan menggantikan semua manusia</td><td><strong>AI menggantikan TUGAS, bukan manusia secara keseluruhan</strong></td></tr>
+        <tr><td>AI selalu benar</td><td><strong>AI bisa salah dan perlu diverifikasi manusia</strong></td></tr>
+        <tr><td>AI punya kesadaran</td><td><strong>AI tidak punya perasaan atau kesadaran sama sekali</strong></td></tr>
+        <tr><td>Hanya programmer yang bisa pakai AI</td><td><strong>Siapapun bisa pakai AI dengan mudah hari ini</strong></td></tr>
+      </table>
+      <h2 class="ch-h2">Kenapa AI Sekarang Berkembang Sangat Pesat?</h2>
+      <ul class="ch-list">
+        <li><span class="icon">📊</span> <strong>Big Data</strong> — Tersedianya data masif dari internet dan perangkat digital</li>
+        <li><span class="icon">💻</span> <strong>Komputasi Kuat</strong> — Chip GPU dan TPU yang memproses miliaran kalkulasi per detik</li>
+        <li><span class="icon">🧠</span> <strong>Algoritma Cerdas</strong> — Teknik baru seperti Transformer yang merevolusi cara AI belajar</li>
+        <li><span class="icon">💰</span> <strong>Investasi Besar</strong> — Triliunan dolar dari perusahaan teknologi raksasa</li>
+        <li><span class="icon">🌐</span> <strong>Open Source</strong> — Banyak kode AI dibuka untuk umum sehingga inovasi lebih cepat</li>
+      </ul>
+    </div>`
+  },
+  // ─── BAB 2 ────────────────────────────────────────────
+  {
+    id:'b2', num:'02', title:'Jenis-Jenis AI yang Populer Saat Ini', short:'Jenis-Jenis AI',
+    readTime:8, icon:'🗂️',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 2</div>
+      <h1 class="ch-h1">Jenis-Jenis AI yang Populer Saat Ini</h1>
+      <p class="ch-sub">Mengenal distrik-distrik di kota besar bernama AI</p>
+      <div class="ch-divider"></div>
+      <h2 class="ch-h2">1. AI Generatif (Generative AI)</h2>
+      <p class="ch-p">Ini adalah bintang utama AI saat ini. AI Generatif adalah jenis AI yang bisa <strong>MENCIPTAKAN</strong> konten baru — teks, gambar, musik, video, kode program. Ia tidak hanya mengambil data yang sudah ada, tapi membuat sesuatu yang baru.</p>
+      <div class="tool-cards">
+        <div class="tool-card"><div class="tc-name"><div class="tc-dot" style="background:#10a37f"></div>ChatGPT</div><div class="tc-desc">Teks, konten, kode — penulisan, brainstorming, customer service</div></div>
+        <div class="tool-card"><div class="tc-name"><div class="tc-dot" style="background:#4285f4"></div>Google Gemini</div><div class="tc-desc">Teks, analisis, multimodal — riset, dokumen, coding</div></div>
+        <div class="tool-card"><div class="tc-name"><div class="tc-dot" style="background:#ff0080"></div>Midjourney</div><div class="tc-desc">Gambar berkualitas tinggi — desain, ilustrasi, konten visual</div></div>
+        <div class="tool-card"><div class="tc-name"><div class="tc-dot" style="background:#7d2ae8"></div>Canva AI</div><div class="tc-desc">Desain grafis otomatis — materi marketing, presentasi</div></div>
+        <div class="tool-card"><div class="tc-name"><div class="tc-dot" style="background:#0078d4"></div>MS Copilot</div><div class="tc-desc">Terintegrasi di Word, Excel, PowerPoint, Outlook</div></div>
+      </div>
+      <h2 class="ch-h2">2. AI Analitik (Analytical AI)</h2>
+      <p class="ch-p">Jika Generative AI pandai menciptakan, maka Analytical AI pandai <strong>MENGANALISIS</strong>. AI ini mengolah data besar, menemukan pola tersembunyi, dan memberikan insight untuk pengambilan keputusan. Spotify merekomendasikan lagu yang kamu suka — itu AI Analitik.</p>
+      <div class="ch-box">
+        <div class="box-title blue">🔍 Tools AI Analitik</div>
+        <ul class="ch-list">
+          <li><span class="icon">📈</span> <strong>Google Analytics + AI</strong> — Analisis perilaku pengunjung website otomatis</li>
+          <li><span class="icon">📊</span> <strong>Microsoft Power BI</strong> — Visualisasi data bisnis dengan insight AI</li>
+          <li><span class="icon">📉</span> <strong>Tableau</strong> — Analisis data kompleks dengan rekomendasi visual</li>
+          <li><span class="icon">💬</span> <strong>MonkeyLearn</strong> — Analisis sentimen teks untuk review produk</li>
+        </ul>
+      </div>
+      <h2 class="ch-h2">3. Machine Learning (ML)</h2>
+      <p class="ch-p">ML adalah teknik yang memungkinkan komputer belajar dari data tanpa harus diprogram secara eksplisit. Ada tiga jenis utama:</p>
+      <table class="ch-table">
+        <tr><th>Jenis</th><th>Cara Kerja</th><th>Contoh Penggunaan</th></tr>
+        <tr><td><strong>Supervised Learning</strong></td><td>Belajar dari contoh berlabel</td><td>Filter spam email, deteksi penipuan</td></tr>
+        <tr><td><strong>Unsupervised Learning</strong></td><td>Menemukan pola sendiri</td><td>Segmentasi pelanggan, rekomendasi</td></tr>
+        <tr><td><strong>Reinforcement Learning</strong></td><td>Belajar dari trial & error</td><td>Game AI, robot, trading otomatis</td></tr>
+      </table>
+      <h2 class="ch-h2">4. Natural Language Processing (NLP)</h2>
+      <p class="ch-p">NLP adalah kemampuan komputer untuk memahami, menginterpretasi, dan menghasilkan bahasa manusia. Inilah yang membuat ChatGPT bisa "mengerti" pertanyaanmu dan menjawab secara natural. Tools NLP: ChatGPT, Google Translate, Grammarly AI, Siri/Google Assistant, DeepL.</p>
+      <h2 class="ch-h2">5. Computer Vision</h2>
+      <p class="ch-p">Kemampuan AI untuk "melihat" dan memahami konten visual. Ini yang ada di balik kamera HP yang mengenali wajah, filter Instagram yang mendeteksi ekspresi, hingga mobil self-driving.</p>
+      <div class="ch-box green">
+        <div class="box-title green">✅ Ringkasan: Pilih AI yang Tepat</div>
+        <ul class="ch-list">
+          <li><span class="icon">✍️</span> Mau membuat konten? → <strong>Generative AI</strong> (ChatGPT, Midjourney, Canva AI)</li>
+          <li><span class="icon">📊</span> Mau analisis data bisnis? → <strong>Analytical AI</strong> (Power BI, Google Analytics)</li>
+          <li><span class="icon">📝</span> Mau olah teks/bahasa? → <strong>NLP</strong> (ChatGPT, Grammarly, DeepL)</li>
+          <li><span class="icon">🖼️</span> Mau olah gambar/video? → <strong>Computer Vision</strong> (Canva AI, Runway ML)</li>
+        </ul>
+      </div>
+    </div>`
+  },
+  // ─── BAB 3 ────────────────────────────────────────────
+  {
+    id:'b3', num:'03', title:'AI yang Wajib Dikuasai Tahun Ini', short:'AI Tools 2025',
+    readTime:9, icon:'🛠️',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 3</div>
+      <h1 class="ch-h1">AI yang Wajib Dikuasai Tahun Ini</h1>
+      <p class="ch-sub">Bukan soal tren — soal memilih senjata paling efektif</p>
+      <div class="ch-divider"></div>
+      <h2 class="ch-h2">1. ChatGPT — Asisten Serbaguna No. 1</h2>
+      <p class="ch-p">ChatGPT adalah standar emas AI percakapan saat ini. Dari menulis email profesional, membuat proposal bisnis, debugging kode, brainstorming ide, sampai belajar konsep — ChatGPT bisa melakukannya semua.</p>
+      <div class="ch-box blue"><div class="box-title blue">⚡ Kapan Menggunakannya</div><ul class="ch-list"><li><span class="icon">✅</span>Menulis dan mengedit semua jenis teks (email, artikel, laporan, skrip)</li><li><span class="icon">✅</span>Brainstorming ide dan memecahkan masalah kompleks</li><li><span class="icon">✅</span>Belajar konsep baru dengan penjelasan yang disesuaikan</li><li><span class="icon">✅</span>Membuat template, SOP, dan dokumentasi</li><li><span class="icon">✅</span>Coding dan debugging program</li></ul></div>
+      <div class="ch-box green"><div class="box-title green">💡 Pro Tip</div><p style="font-size:14px;color:var(--t2)">Gunakan ChatGPT Plus (berbayar) untuk akses GPT-4o yang bisa menganalisis gambar, dokumen, dan berbicara secara real-time.</p></div>
+      <h2 class="ch-h2">2. Google Gemini — Integrasi Google Terbaik</h2>
+      <p class="ch-p">Keunggulan utama Gemini adalah integrasinya yang mulus dengan ekosistem Google — Gmail, Docs, Drive, dan Search. Jika kamu pengguna setia produk Google, Gemini adalah asisten AI yang sangat powerful dan gratis.</p>
+      <h2 class="ch-h2">3. Microsoft Copilot — Untuk Pengguna Office</h2>
+      <p class="ch-p">Jika pekerjaanmu banyak berhubungan dengan Word, Excel, PowerPoint, Outlook, atau Teams — Copilot wajib dikuasai. Hadir langsung di dalam aplikasi yang sudah kamu gunakan sehari-hari.</p>
+      <h2 class="ch-h2">4. Midjourney — Raja Gambar AI</h2>
+      <p class="ch-p">Tool terdepan untuk menghasilkan gambar berkualitas sangat tinggi dari deskripsi teks. Kualitas Midjourney sering sulit dibedakan dari karya fotografer atau desainer profesional.</p>
+      <div class="ch-box"><div class="box-title blue">💡 Pro Tip</div><p style="font-size:14px;color:var(--t2)">Midjourney diakses melalui Discord. Gunakan perintah /imagine [deskripsi] untuk mulai. Semakin detail deskripsimu, semakin bagus hasilnya.</p></div>
+      <h2 class="ch-h2">5. Notion AI — Produktivitas All-in-One</h2>
+      <p class="ch-p">Notion AI hadir langsung di dalam workspace manajemen pengetahuanmu. Bisa membantu menulis, meringkas, menerjemahkan, dan menganalisis konten tanpa berpindah aplikasi.</p>
+      <h2 class="ch-h2">6. Canva AI — Desain untuk Non-Designer</h2>
+      <p class="ch-p">Dengan Magic Design, Text to Image, Background Remover, dan Magic Write — Canva AI menghasilkan desain profesional dalam hitungan menit bahkan tanpa skill desain sama sekali.</p>
+      <div class="ch-box gold"><div class="box-title gold">🎯 Strategi Pilih Tool</div><ul class="ch-list"><li><span class="icon">🌱</span><strong>Pemula:</strong> ChatGPT + Canva AI (gratis, langsung bisa pakai)</li><li><span class="icon">🎬</span><strong>Content creator:</strong> ChatGPT + Midjourney + Canva AI</li><li><span class="icon">🏪</span><strong>Pebisnis:</strong> ChatGPT + Notion AI + Microsoft Copilot</li><li><span class="icon">🎓</span><strong>Mahasiswa:</strong> ChatGPT + Notion AI + Google Gemini (gratis semua!)</li></ul></div>
+    </div>`
+  },
+  // ─── BAB 4 ────────────────────────────────────────────
+  {
+    id:'b4', num:'04', title:'Cara Menggunakan AI dengan Benar', short:'Cara Pakai AI',
+    readTime:8, icon:'✅',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 4</div>
+      <h1 class="ch-h1">Cara Menggunakan AI dengan Benar</h1>
+      <p class="ch-sub">Etika, efektivitas, dan strategi</p>
+      <div class="ch-divider"></div>
+      <p class="ch-p">Memiliki Ferrari tapi tidak tahu cara menyetir yang benar adalah kombinasi yang berbahaya. Sama halnya dengan AI — alat yang sangat powerful ini bisa memberikan hasil luar biasa jika digunakan dengan benar, atau justru bisa menjadi bumerang jika disalahgunakan.</p>
+      <h2 class="ch-h2">5 Prinsip Dasar Penggunaan AI</h2>
+      <div class="ch-box"><div class="box-title blue">📋 Prinsip Wajib</div><ul class="ch-list">
+        <li><span class="icon">🔍</span><strong>Verifikasi Selalu</strong> — AI bisa salah. Selalu verifikasi informasi penting, terutama untuk hal medis, hukum, keuangan, dan fakta spesifik.</li>
+        <li><span class="icon">🔎</span><strong>Transparansi</strong> — Jika konten melibatkan AI secara signifikan, bersikaplah transparan jika situasi memerlukannya.</li>
+        <li><span class="icon">🔒</span><strong>Data Pribadi</strong> — Jangan masukkan data sensitif ke AI publik — nomor KTP, password, informasi keuangan.</li>
+        <li><span class="icon">🎨</span><strong>Kreativitas Tetap Milikmu</strong> — AI adalah alat bantu, bukan pengganti penilaian manusia. Hasil AI harus melewati filter darimu.</li>
+        <li><span class="icon">📚</span><strong>Belajar dari Output AI</strong> — Jangan hanya copy-paste. Pahami mengapa AI memberikan output tertentu.</li>
+      </ul></div>
+      <h2 class="ch-h2">4 Strategi Efektif</h2>
+      <h3 class="ch-h3">Strategi 1: AI sebagai Co-Pilot, Bukan Auto-Pilot</h3>
+      <p class="ch-p">Kesalahan terbesar adalah memperlakukan AI seperti mesin yang menghasilkan output final. AI adalah co-pilot — yang membantu kamu terbang lebih cepat, tapi kamu tetap yang memegang kemudi. Gunakan AI untuk draft pertama, lalu kamu sempurnakan.</p>
+      <h3 class="ch-h3">Strategi 2: Iterasi dan Refinement</h3>
+      <p class="ch-p">Jangan puas dengan output pertama AI. Berikan feedback dan minta revisi. Semakin spesifik feedbackmu, semakin baik outputnya. Ini perbedaan antara pengguna AI biasa dan pengguna mahir.</p>
+      <div class="ch-quote">"Pengguna AI terbaik bukan yang paling pandai teknologi, melainkan yang paling pandai berkomunikasi — menjelaskan konteks, memberikan contoh, dan mengarahkan AI."</div>
+      <h3 class="ch-h3">Strategi 3: Spesialisasi Konteks</h3>
+      <p class="ch-p">AI bekerja jauh lebih baik ketika diberi konteks spesifik. Alih-alih bertanya secara umum, berikan AI peran, konteks, audiens, dan tujuan yang jelas.</p>
+      <h3 class="ch-h3">Strategi 4: Build AI Habit Loop</h3>
+      <div class="ch-box green"><div class="box-title green">⏰ Morning AI Routine (30 Menit Sehari)</div><ul class="ch-list"><li><span class="icon">🌅</span><strong>Pagi (10 menit)</strong> — Gunakan AI untuk merencanakan hari, draft email/pesan penting</li><li><span class="icon">☀️</span><strong>Siang (10 menit)</strong> — Gunakan AI untuk riset, analisis, atau menyelesaikan masalah</li><li><span class="icon">🌆</span><strong>Sore (10 menit)</strong> — Gunakan AI untuk merangkum pekerjaan, persiapkan konten esok hari</li></ul></div>
+      <div class="ch-highlight"><div class="big">Investasi 1 jam belajar AI</div><div class="small">= Menghemat ratusan jam kerja di masa depan</div></div>
+    </div>`
+  },
+  // ─── BAB 5 ────────────────────────────────────────────
+  {
+    id:'b5', num:'05', title:'AI untuk Produktivitas Harian', short:'Produktivitas',
+    readTime:8, icon:'⚡',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 5</div>
+      <h1 class="ch-h1">AI untuk Produktivitas Harian</h1>
+      <p class="ch-sub">Kerja kecil, tugas rutin, dan administrasi</p>
+      <div class="ch-divider"></div>
+      <p class="ch-p">Sebagian besar waktu kerjamu mungkin habis untuk tugas-tugas kecil yang berulang — membalas email, membuat laporan, menjadwalkan meeting, mencatat notulen. AI bisa memangkas waktu untuk tugas-tugas ini hingga <strong>70-80%</strong>.</p>
+      <h2 class="ch-h2">Manajemen Email dengan AI</h2>
+      <p class="ch-p">Rata-rata pekerja menghabiskan <strong>2-3 jam sehari</strong> hanya untuk email. Dengan AI, waktu ini bisa dipotong menjadi 30-45 menit.</p>
+      <ul class="ch-list"><li><span class="icon">📧</span><strong>Ringkas email panjang</strong> — Salin ke ChatGPT, minta ringkasan 3 poin utama dan action item</li><li><span class="icon">✍️</span><strong>Draft balas email</strong> — Jelaskan situasinya ke AI, minta draftkan balasan profesional</li><li><span class="icon">🔄</span><strong>Template email</strong> — Minta AI buat template untuk situasi yang sering berulang</li><li><span class="icon">📱</span><strong>Gmail + Gemini</strong> — Otomatis ringkas email dan suggest balasan</li></ul>
+      <div class="ch-quote">"Membuat draft email dengan AI bukan berarti kamu malas. Itu berarti kamu cukup pintar untuk tidak menghabiskan 20 menit menulis email yang bisa selesai dalam 2 menit."</div>
+      <h2 class="ch-h2">AI untuk Dokumen dan Laporan</h2>
+      <table class="ch-table"><tr><th>Tugas</th><th>Cara dengan AI</th><th>Efisiensi</th></tr><tr><td>Membuat Laporan</td><td>Berikan data kasar ke ChatGPT, minta struktur laporan lengkap</td><td><strong style="color:var(--green)">60 min → 15 min</strong></td></tr><tr><td>Merangkum Dokumen</td><td>Upload PDF atau paste teks, minta ringkasan eksekutif</td><td><strong style="color:var(--green)">45 min → 5 min</strong></td></tr><tr><td>Membuat Presentasi</td><td>Gunakan Microsoft Copilot atau Gamma.app</td><td><strong style="color:var(--green)">2 jam → 20 menit</strong></td></tr><tr><td>SOP & Dokumentasi</td><td>Jelaskan proses ke AI, dapatkan SOP terstruktur</td><td><strong style="color:var(--green)">3 jam → 30 menit</strong></td></tr></table>
+      <h2 class="ch-h2">Morning AI Routine</h2>
+      <div class="ch-box green"><div class="box-title green">⏰ Template Harian (15 Menit)</div><p style="font-size:14px;color:var(--t2);line-height:1.7">1. Buka ChatGPT<br>2. Ketik: <em>"Aku punya [X] jam kerja hari ini. Task saya: [list task]. Bantu saya prioritaskan dan buat jadwal realistis."</em><br>3. Gunakan hasilnya sebagai panduan harimu</p></div>
+      <div class="ch-highlight"><div class="big">400+ jam ekstra per tahun</div><div class="small">Jika AI menghemat 70% dari 30% waktu administrasimu — kamu mendapatkan kembali 1,68 jam ekstra setiap hari</div></div>
+    </div>`
+  },
+  // ─── BAB 6 ────────────────────────────────────────────
+  {
+    id:'b6', num:'06', title:'AI untuk Mahasiswa dan Pelajar', short:'Untuk Mahasiswa',
+    readTime:9, icon:'🎓',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 6</div>
+      <h1 class="ch-h1">AI untuk Mahasiswa dan Pelajar</h1>
+      <p class="ch-sub">Generasi yang menguasai AI sejak kuliah akan unggul di pasar kerja</p>
+      <div class="ch-divider"></div>
+      <div class="ch-quote">"Mahasiswa yang menggunakan AI dengan cerdas bukan curang — mereka sedang mempersiapkan diri untuk dunia kerja yang menuntut kemampuan memanfaatkan teknologi."</div>
+      <h2 class="ch-h2">AI untuk Belajar Lebih Efektif</h2>
+      <h3 class="ch-h3">Tutor Personal 24/7</h3>
+      <p class="ch-p">ChatGPT bisa menjelaskan konsep sesulit apapun dengan cara yang kamu pilih. Minta penjelasan <em>"seperti aku SMA"</em>, atau <em>"dengan analogi bisnis"</em>, atau <em>"step by step dengan contoh"</em>.</p>
+      <h3 class="ch-h3">Flashcard Otomatis</h3>
+      <p class="ch-p">Paste materi kuliah ke ChatGPT, minta dibuatkan 20 pertanyaan flashcard untuk review. Atau gunakan Anki dengan integrasi AI untuk flashcard adaptif.</p>
+      <h3 class="ch-h3">Rangkuman Cerdas</h3>
+      <p class="ch-p">Upload catatan atau foto slide dosen ke ChatGPT, minta ringkasan 1 halaman dengan poin-poin paling penting yang mungkin keluar di ujian.</p>
+      <h2 class="ch-h2">AI untuk Tugas Akademik (Cara Etis)</h2>
+      <div class="ch-box gold"><div class="box-title gold">⚠️ Batas Etis Penggunaan AI</div><ul class="ch-list"><li><span class="icon">✅</span><strong>BOLEH:</strong> Gunakan AI untuk riset, editing, brainstorming, memahami konsep</li><li><span class="icon">⚠️</span><strong>HATI-HATI:</strong> Cek kebijakan kampusmu tentang penggunaan AI</li><li><span class="icon">❌</span><strong>JANGAN:</strong> Submit konten AI murni tanpa disclosure jika dilarang</li><li><span class="icon">💡</span><strong>INGAT:</strong> Tujuan tugas adalah mengembangkan kemampuanmu</li></ul></div>
+      <h2 class="ch-h2">AI untuk Persiapan Karier</h2>
+      <ul class="ch-list"><li><span class="icon">🎤</span><strong>Mock interview</strong> — Minta ChatGPT berperan sebagai HRD untuk latihan interview</li><li><span class="icon">📄</span><strong>Portfolio review</strong> — Minta AI menganalisis CV dan berikan feedback perbaikan</li><li><span class="icon">🔍</span><strong>Skill gap analysis</strong> — Ceritakan karier impian, minta analisis skill yang perlu dikembangkan</li><li><span class="icon">💼</span><strong>LinkedIn optimization</strong> — Perbaiki headline, summary, dan deskripsi pengalaman</li><li><span class="icon">📝</span><strong>Cover letter</strong> — Dari job desc + profilmu, dapatkan draft cover letter powerful</li></ul>
+      <div class="ch-box blue"><div class="box-title blue">🏆 Tools Terbaik untuk Mahasiswa</div><ul class="ch-list"><li><span class="icon">💬</span><strong>ChatGPT/Gemini</strong> — Tutor serba bisa, gratis</li><li><span class="icon">📝</span><strong>Notion AI</strong> — Catatan kuliah cerdas dan terorganisir</li><li><span class="icon">✍️</span><strong>Grammarly AI</strong> — Perbaiki tulisan akademik bahasa Inggris</li><li><span class="icon">🔍</span><strong>Perplexity AI</strong> — Riset dengan sumber terverifikasi</li><li><span class="icon">📚</span><strong>NotebookLM</strong> — Belajar dari dokumen dengan cara interaktif</li><li><span class="icon">🎙️</span><strong>Otter.ai</strong> — Transkripsi kuliah secara otomatis</li></ul></div>
+    </div>`
+  },
+  // ─── BAB 7 ────────────────────────────────────────────
+  {
+    id:'b7', num:'07', title:'AI untuk Freelancer', short:'Untuk Freelancer',
+    readTime:9, icon:'💻',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 7</div>
+      <h1 class="ch-h1">AI untuk Freelancer</h1>
+      <p class="ch-sub">Tangani 3-5x lebih banyak klien dengan kualitas yang lebih baik</p>
+      <div class="ch-divider"></div>
+      <div class="ch-quote">"AI bukan kompetitor freelancer. AI adalah asisten paling canggih yang pernah ada — yang tidak minta gaji, tidak perlu cuti, dan selalu ready 24/7."</div>
+      <h2 class="ch-h2">Freelance Penulis & Copywriter</h2>
+      <p class="ch-p"><strong>Tools terbaik:</strong> ChatGPT, Jasper AI, Copy.ai, Grammarly</p>
+      <ul class="ch-list"><li><span class="icon">✍️</span>Gunakan AI untuk membuat outline dan first draft 5x lebih cepat</li><li><span class="icon">🔄</span>Adapt satu konten ke berbagai format (blog → social media → email → script video)</li><li><span class="icon">📊</span>Research kompetitor dan tren industri klien dengan cepat</li></ul>
+      <h2 class="ch-h2">Freelance Desainer</h2>
+      <p class="ch-p"><strong>Tools terbaik:</strong> Midjourney, Canva AI, Adobe Firefly, Stable Diffusion</p>
+      <ul class="ch-list"><li><span class="icon">🎨</span>Buat mood board dan concept visual dalam hitungan menit</li><li><span class="icon">📸</span>Generate variasi desain untuk presentasi ke klien</li><li><span class="icon">✂️</span>Hapus background, perbaiki resolusi foto dengan AI tools</li></ul>
+      <h2 class="ch-h2">Freelance Developer</h2>
+      <p class="ch-p"><strong>Tools terbaik:</strong> GitHub Copilot, ChatGPT, Cursor AI, Tabnine</p>
+      <ul class="ch-list"><li><span class="icon">💻</span>Auto-complete kode dan saran fungsi dari GitHub Copilot</li><li><span class="icon">🐛</span>Debug error dengan menjelaskan masalah ke ChatGPT</li><li><span class="icon">📄</span>Buat dokumentasi kode otomatis</li></ul>
+      <h2 class="ch-h2">AI untuk Bisnis Freelance</h2>
+      <p class="ch-p">Freelancer adalah bisnis. AI membantu bagian operasional yang sering terabaikan:</p>
+      <div class="ch-box green"><div class="box-title green">💼 Operasional Bisnis</div><ul class="ch-list"><li><span class="icon">📋</span><strong>Proposal klien</strong> — Brief klien + ChatGPT = draft proposal profesional dalam 5 menit</li><li><span class="icon">📑</span><strong>Invoice & kontrak</strong> — Template invoice dan kontrak yang sesuai industri</li><li><span class="icon">🎯</span><strong>Negosiasi rate</strong> — Script untuk negosiasi harga yang persuasif</li><li><span class="icon">🤝</span><strong>Client onboarding</strong> — Kit onboarding klien baru yang profesional</li></ul></div>
+      <div class="ch-highlight"><div class="big">Strategi Lipatgandakan Penghasilan</div><div class="small">Kurangi waktu pengerjaan 50% dengan AI → Ambil 1 klien tambahan → Penghasilan naik 50-100% dalam 3 bulan</div></div>
+    </div>`
+  },
+  // ─── BAB 8 ────────────────────────────────────────────
+  {
+    id:'b8', num:'08', title:'AI untuk Pebisnis dan UMKM', short:'Untuk Pebisnis',
+    readTime:9, icon:'🏪',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 8</div>
+      <h1 class="ch-h1">AI untuk Pebisnis dan UMKM</h1>
+      <p class="ch-sub">Efisiensi korporasi besar, budget UMKM</p>
+      <div class="ch-divider"></div>
+      <div class="ch-quote">"AI adalah great equalizer — yang memungkinkan toko online kecil bersaing dengan marketplace raksasa, dan UMKM lokal memiliki strategi marketing sekelas brand internasional."</div>
+      <h2 class="ch-h2">Customer Service 24/7</h2>
+      <p class="ch-p">Sebelum AI, layanan 24/7 hanya mungkin bagi perusahaan besar. Sekarang, bisnis kecilpun bisa dengan tools seperti Tidio, Chatbase, atau Intercom AI.</p>
+      <ul class="ch-list"><li><span class="icon">🤖</span>Buat chatbot FAQ yang menjawab 80% pertanyaan umum pelanggan otomatis</li><li><span class="icon">💬</span>Template balasan WhatsApp Business yang profesional dan konsisten</li><li><span class="icon">📊</span>Analisis sentimen review pelanggan untuk identifikasi area perbaikan</li></ul>
+      <h2 class="ch-h2">Pemasaran dan Konten</h2>
+      <ul class="ch-list"><li><span class="icon">📅</span>Buat 1 bulan konten media sosial dalam 2 jam dengan ChatGPT + Canva AI</li><li><span class="icon">📢</span>Generate variasi iklan Facebook/Instagram untuk A/B testing</li><li><span class="icon">🎯</span>Analisis target audiens dan buat buyer persona dengan AI</li><li><span class="icon">🛍️</span>Tulis product description SEO-friendly untuk ratusan produk sekaligus</li></ul>
+      <h2 class="ch-h2">Riset Pasar dan Kompetitor</h2>
+      <ul class="ch-list"><li><span class="icon">🔍</span>Minta AI analisis strategi kompetitor dari informasi publik</li><li><span class="icon">📈</span>Gunakan Perplexity AI untuk market research berbasis data terkini</li><li><span class="icon">⚔️</span>Analisis ulasan pelanggan kompetitor di e-commerce untuk peluang</li><li><span class="icon">🧠</span>Generate SWOT analysis dengan AI sebagai sparring partner</li></ul>
+      <div class="ch-box green"><div class="box-title green">💰 AI Stack UMKM (Mulai Gratis)</div><ul class="ch-list"><li><span class="icon">💬</span><strong>ChatGPT Free/Plus</strong> — Asisten utama semua kebutuhan teks</li><li><span class="icon">🎨</span><strong>Canva AI Free</strong> — Visual marketing tanpa biaya desainer</li><li><span class="icon">🤖</span><strong>Tidio (basic gratis)</strong> — Chatbot customer service website</li><li><span class="icon">🔍</span><strong>Google Gemini (gratis)</strong> — Riset dan integrasi Google Workspace</li><li><span class="icon">📱</span><strong>Meta AI (gratis)</strong> — Terintegrasi di WhatsApp dan Instagram</li></ul></div>
+    </div>`
+  },
+  // ─── BAB 9 ────────────────────────────────────────────
+  {
+    id:'b9', num:'09', title:'AI untuk Content Creator', short:'Content Creator',
+    readTime:10, icon:'🎬',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 9</div>
+      <h1 class="ch-h1">AI untuk Content Creator & Digital Marketing</h1>
+      <p class="ch-sub">Konten lebih banyak, lebih baik, lebih konsisten</p>
+      <div class="ch-divider"></div>
+      <h2 class="ch-h2">YouTube</h2>
+      <p class="ch-p"><strong>Tools:</strong> ChatGPT, VidIQ AI, Descript, ElevenLabs</p>
+      <ul class="ch-list"><li><span class="icon">🔍</span>Riset topik viral dan analisis kompetitor dengan VidIQ AI</li><li><span class="icon">📝</span>Buat script video dari outline dalam 15 menit</li><li><span class="icon">✂️</span>Descript: Edit video dengan cara mengedit teks transkripsi</li><li><span class="icon">🏷️</span>Generate judul dan thumbnail copy yang click-worthy</li></ul>
+      <h2 class="ch-h2">Instagram & TikTok</h2>
+      <p class="ch-p"><strong>Tools:</strong> Canva AI, ChatGPT, CapCut AI, Predis.ai</p>
+      <ul class="ch-list"><li><span class="icon">📅</span>Generate 30 hari konten kalender dalam 1 jam</li><li><span class="icon">✂️</span>CapCut AI: Auto-subtitle, efek video, dan editing cerdas</li><li><span class="icon">🎣</span>Buat hook dan caption yang engaging dengan formula AI</li></ul>
+      <h2 class="ch-h2">Strategi Content Repurposing dengan AI</h2>
+      <div class="ch-quote">"1 video YouTube (20 menit) = 1 artikel blog + 10 post Instagram + 5 thread Twitter/X + 1 email newsletter + 3 TikTok short. AI yang mengkonversinya."</div>
+      <div class="ch-box blue"><div class="box-title blue">🔄 Alur Repurposing</div><ul class="ch-list"><li><span class="icon">1️⃣</span>Buat konten utama (video/artikel/podcast panjang)</li><li><span class="icon">2️⃣</span>Transkripsi dengan Otter.ai atau Whisper AI</li><li><span class="icon">3️⃣</span>Paste ke ChatGPT: <em>"Dari transkripsi ini, buat artikel blog, 5 caption IG, 3 hook TikTok"</em></li><li><span class="icon">4️⃣</span>Gunakan Canva AI untuk visual dari setiap format</li><li><span class="icon">5️⃣</span>Schedule posting dengan Buffer atau Later (ada fitur AI)</li></ul></div>
+      <h2 class="ch-h2">Digital Marketing & Iklan</h2>
+      <ul class="ch-list"><li><span class="icon">📢</span><strong>Copy iklan</strong> — Generate 10+ variasi ad copy untuk Facebook/Google Ads dalam 5 menit</li><li><span class="icon">📧</span><strong>Email marketing</strong> — Buat sequence email nurturing 7-hari yang personal</li><li><span class="icon">🎯</span><strong>Landing page</strong> — Tulis headline, subheadline, dan CTA high-converting</li><li><span class="icon">🔍</span><strong>SEO content</strong> — Buat cluster konten yang ter-optimasi sepenuhnya</li></ul>
+    </div>`
+  },
+  // ─── BAB 10 ───────────────────────────────────────────
+  {
+    id:'b10', num:'10', title:'Cara Membuat Prompt yang Powerful', short:'Prompt Engineering',
+    readTime:10, icon:'✍️',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 10</div>
+      <h1 class="ch-h1">Cara Membuat Prompt yang Powerful</h1>
+      <p class="ch-sub">Framework CRAFT + 20+ template siap pakai</p>
+      <div class="ch-divider"></div>
+      <p class="ch-p">Prompt adalah instruksi yang kamu berikan kepada AI. Jika AI adalah mesin jet, maka prompt adalah kendali pilot-nya. Kemampuan membuat prompt yang baik — <strong>Prompt Engineering</strong> — adalah skill paling berharga di era AI.</p>
+      <h2 class="ch-h2">Framework CRAFT</h2>
+      <div class="craft-row">
+        <div class="craft-card"><span class="craft-letter">C</span><span class="craft-word">Context</span><span class="craft-desc">Jelaskan siapa kamu & situasinya</span></div>
+        <div class="craft-card"><span class="craft-letter">R</span><span class="craft-word">Role</span><span class="craft-desc">Minta AI mainkan peran tertentu</span></div>
+        <div class="craft-card"><span class="craft-letter">A</span><span class="craft-word">Ask</span><span class="craft-desc">Sampaikan permintaan spesifik</span></div>
+        <div class="craft-card"><span class="craft-letter">F</span><span class="craft-word">Format</span><span class="craft-desc">Tentukan format output</span></div>
+        <div class="craft-card"><span class="craft-letter">T</span><span class="craft-word">Tone</span><span class="craft-desc">Nada & gaya bahasa</span></div>
+      </div>
+      <h2 class="ch-h2">Contoh Sebelum & Sesudah</h2>
+      <table class="ch-table"><tr><th>❌ Prompt Lemah</th><th>✅ Prompt Powerful</th></tr><tr><td>Tulis artikel tentang diet sehat.</td><td>Kamu adalah nutritionist profesional yang menulis untuk blog kesehatan modern. Target: wanita urban 25-35 tahun yang sibuk kerja. Tulis artikel "7 Cara Diet Sehat di Tengah Kesibukan Kerja". Format: 1000-1200 kata, H2 untuk tiap sub-topik, 1 tips praktis per section. Tone: informatif tapi friendly.</td></tr><tr><td>Buat proposal bisnis warung kopi.</td><td>Aku akan buka coffee shop di area kampus, konsep co-working meets cozy cafe. Target: mahasiswa dan young professional. Budget: Rp 150 juta. Bertindak sebagai business consultant. Buatkan proposal mencakup: executive summary, analisis pasar, estimasi biaya & revenue, strategi marketing.</td></tr></table>
+      <h2 class="ch-h2">20+ Template Prompt Siap Pakai</h2>
+      <div class="ch-box"><div class="box-title blue">📧 Email Profesional</div><p style="font-size:13px;color:var(--t2);line-height:1.7;font-style:italic">"Kamu adalah asisten eksekutif profesional. Tulis email [formal/informal] kepada [penerima] tentang [topik]. Tujuan: [tujuan]. Tone: [profesional/friendly]. Panjang: singkat padat. Sertakan subject line yang menarik."</p></div>
+      <div class="ch-box"><div class="box-title blue">📱 Caption Media Sosial</div><p style="font-size:13px;color:var(--t2);line-height:1.7;font-style:italic">"Kamu adalah social media copywriter ahli. Buat [X] variasi caption [platform] untuk [deskripsi konten]. Target audiens: [deskripsi]. Tone: [energetic/inspirational]. Sertakan [X] hashtag dan CTA."</p></div>
+      <div class="ch-box"><div class="box-title blue">📊 Analisis Bisnis</div><p style="font-size:13px;color:var(--t2);line-height:1.7;font-style:italic">"Bertindak sebagai business analyst. Analisis [situasi/masalah] dan berikan: 1) Identifikasi masalah utama, 2) Analisis penyebab, 3) Rekomendasi actionable 3-5 poin, 4) Next steps spesifik."</p></div>
+      <div class="ch-box"><div class="box-title blue">📚 Belajar Konsep Baru</div><p style="font-size:13px;color:var(--t2);line-height:1.7;font-style:italic">"Jelaskan [konsep] kepada seseorang yang [level pemahaman]. Gunakan: 1 analogi dari kehidupan sehari-hari, contoh konkret, dan 3 poin kunci paling penting untuk diingat."</p></div>
+      <div class="ch-box"><div class="box-title blue">🛒 Product Description</div><p style="font-size:13px;color:var(--t2);line-height:1.7;font-style:italic">"Kamu adalah copywriter e-commerce. Tulis product description untuk [nama produk]. Highlight: [keunggulan utama]. Target pembeli: [deskripsi]. Panjang: 100-150 kata. Gunakan bahasa persuasif dan sertakan 3 benefit utama."</p></div>
+      <h2 class="ch-h2">Kesalahan Umum dalam Prompt</h2>
+      <table class="ch-table"><tr><th>Kesalahan</th><th>Solusi</th></tr><tr><td>Terlalu umum</td><td>Tambahkan konteks, platform, audiens, dan tujuan spesifik</td></tr><tr><td>Tidak ada format</td><td>Tentukan format: numbered list, tabel, paragraf, maksimal berapa kata</td></tr><tr><td>Tidak ada role</td><td>Selalu mulai dengan "Bertindak sebagai [role]..."</td></tr><tr><td>Terima output pertama</td><td>Selalu iterasi: "Pertahankan idenya tapi buat lebih ringkas"</td></tr></table>
+    </div>`
+  },
+  // ─── BAB 11 ───────────────────────────────────────────
+  {
+    id:'b11', num:'11', title:'Kesalahan Umum Saat Menggunakan AI', short:'Kesalahan Umum',
+    readTime:8, icon:'⚠️',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 11</div>
+      <h1 class="ch-h1">7 Kesalahan Umum Saat Menggunakan AI</h1>
+      <p class="ch-sub">Jebakan yang dialami sebagian besar pengguna baru — dan cara menghindarinya</p>
+      <div class="ch-divider"></div>
+      <h2 class="ch-h2">Kesalahan #1: Memperlakukan AI seperti Search Engine</h2>
+      <p class="ch-p">Bertanya kepada AI "Apa restaurant terbaik di Jakarta?" atau "Berapa harga iPhone terbaru?" — untuk pertanyaan seperti ini, AI bukan sumber terbaik karena datanya bisa usang.</p>
+      <div class="ch-box green"><div class="box-title green">✅ Solusi</div><p style="font-size:14px;color:var(--t2)">Gunakan AI untuk analisis, pembuatan konten, dan pemecahan masalah. Untuk fakta real-time, gunakan Google. Untuk riset berbasis sumber, gunakan Perplexity AI.</p></div>
+      <h2 class="ch-h2">Kesalahan #2: Percaya 100% pada Output AI (Hallucination)</h2>
+      <p class="ch-p">AI bisa dengan sangat percaya diri menyatakan fakta yang salah. Fenomena ini disebut <strong>"hallucination"</strong> — AI mengarang informasi yang terdengar meyakinkan tapi tidak benar.</p>
+      <div class="ch-box green"><div class="box-title green">✅ Solusi</div><p style="font-size:14px;color:var(--t2)">Selalu verifikasi fakta, data statistik, kutipan, dan klaim spesifik dari AI dengan sumber primer. Jangan pernah publish konten AI tanpa fact-checking.</p></div>
+      <h2 class="ch-h2">Kesalahan #3: Tidak Memberikan Konteks yang Cukup</h2>
+      <p class="ch-p">AI tidak bisa membaca pikiran. Semakin sedikit konteks, semakin generik dan kurang berguna outputnya. Ini penyebab nomor satu kekecewaan pengguna baru.</p>
+      <div class="ch-box green"><div class="box-title green">✅ Solusi</div><p style="font-size:14px;color:var(--t2)">Terapkan framework CRAFT (Context, Role, Ask, Format, Tone) dari Bab 10. Berikan AI informasi sebanyak yang dibutuhkan.</p></div>
+      <h2 class="ch-h2">Kesalahan #4: Langsung Puas dengan Draft Pertama</h2>
+      <p class="ch-p">Pengguna pemula sering mengambil output pertama AI apa adanya. Padahal AI sangat responsif terhadap feedback dan bisa diiterasi untuk hasil jauh lebih baik.</p>
+      <h2 class="ch-h2">Kesalahan #5: Mengabaikan Privasi Data</h2>
+      <p class="ch-p">Data yang kamu masukkan ke ChatGPT berpotensi digunakan untuk pelatihan model. <strong>Jangan masukkan data rahasia klien, kata sandi, atau informasi bisnis sensitif ke AI publik.</strong></p>
+      <h2 class="ch-h2">Kesalahan #6: Over-reliance pada AI</h2>
+      <p class="ch-p">Ada risiko nyata kehilangan kemampuan berpikir kritis jika terlalu bergantung pada AI untuk semua hal. Gunakan AI sebagai <em>amplifier</em> kemampuanmu, bukan penggantinya.</p>
+      <h2 class="ch-h2">Kesalahan #7: Tidak Update Perkembangan AI</h2>
+      <p class="ch-p">Dunia AI bergerak sangat cepat. Tool terbaik hari ini mungkin sudah ada yang lebih baik dalam 3 bulan. Luangkan 30 menit per minggu untuk explore tools baru.</p>
+      <div class="ch-box gold"><div class="box-title gold">📋 Checklist Sebelum Submit Konten AI</div><ul class="ch-list"><li><span class="icon">✅</span>Sudah diverifikasi fakta dan datanya?</li><li><span class="icon">✅</span>Sudah diberi sentuhan personal dan konteks unik?</li><li><span class="icon">✅</span>Sudah dicek grammar dan flow-nya?</li><li><span class="icon">✅</span>Tidak ada data sensitif yang dimasukkan ke AI?</li><li><span class="icon">✅</span>Tone dan gaya sudah sesuai brand/tujuanmu?</li></ul></div>
+    </div>`
+  },
+  // ─── BAB 12 ───────────────────────────────────────────
+  {
+    id:'b12', num:'12', title:'Strategi Menggabungkan Beberapa AI', short:'AI Workflow',
+    readTime:10, icon:'🔗',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 12</div>
+      <h1 class="ch-h1">Strategi Menggabungkan Beberapa AI Sekaligus</h1>
+      <p class="ch-sub">AI Workflow System — dari sporadic menjadi systematic</p>
+      <div class="ch-divider"></div>
+      <div class="ch-quote">"AI Workflow System adalah perbedaan antara menggunakan AI secara sporadis dan memanfaatkan AI sebagai competitive advantage yang sistematis dan konsisten."</div>
+      <h2 class="ch-h2">Workflow 1: Produksi Konten Blog SEO</h2>
+      <table class="ch-table"><tr><th>Langkah</th><th>Tool</th><th>Fungsi</th></tr><tr><td>1. Riset Topik</td><td>Perplexity AI</td><td>Temukan topik traffic tinggi, kompetisi rendah</td></tr><tr><td>2. Brief & Outline</td><td>ChatGPT</td><td>Generate outline SEO-optimized</td></tr><tr><td>3. Draft Artikel</td><td>ChatGPT / Claude</td><td>Tulis artikel 1500-2000 kata</td></tr><tr><td>4. Optimasi SEO</td><td>SurferSEO</td><td>Pastikan ter-optimasi untuk search intent</td></tr><tr><td>5. Visual</td><td>Canva AI / Midjourney</td><td>Featured image dan ilustrasi</td></tr><tr><td>6. Edit & Polish</td><td>Grammarly AI</td><td>Cek grammar dan readability</td></tr><tr><td>7. Distribute</td><td>Buffer AI</td><td>Schedule ke semua channel</td></tr></table>
+      <h2 class="ch-h2">Workflow 2: Riset & Presentasi</h2>
+      <table class="ch-table"><tr><th>Langkah</th><th>Tool</th><th>Fungsi</th></tr><tr><td>1. Pengumpulan Data</td><td>Perplexity AI</td><td>Riset mendalam topik presentasi</td></tr><tr><td>2. Struktur</td><td>ChatGPT</td><td>Outline dan storyline yang compelling</td></tr><tr><td>3. Slide Design</td><td>Gamma.app</td><td>Generate slide deck dari outline otomatis</td></tr><tr><td>4. Visual</td><td>Canva AI</td><td>Gambar dan grafik pendukung</td></tr><tr><td>5. Rehearsal</td><td>ChatGPT</td><td>AI berperan sebagai audiens kritis untuk Q&A</td></tr></table>
+      <h2 class="ch-h2">Workflow 3: Customer Service Automation</h2>
+      <table class="ch-table"><tr><th>Langkah</th><th>Tool</th><th>Fungsi</th></tr><tr><td>1. FAQ Database</td><td>ChatGPT</td><td>Buat FAQ dari pertanyaan pelanggan umum</td></tr><tr><td>2. Chatbot Setup</td><td>Chatbase</td><td>Build chatbot dengan knowledge base FAQ</td></tr><tr><td>3. Eskalasi</td><td>Manual config</td><td>Rules untuk pertanyaan butuh manusia</td></tr><tr><td>4. Analisis Sentimen</td><td>ChatGPT</td><td>Analisis review dan feedback batch</td></tr></table>
+      <div class="ch-box blue"><div class="box-title blue">💡 Tips Membangun Workflow Pertamamu</div><ul class="ch-list"><li><span class="icon">1️⃣</span>Mulai dari 1 proses yang paling sering dilakukan</li><li><span class="icon">2️⃣</span>Dokumentasikan workflow di Notion atau spreadsheet</li><li><span class="icon">3️⃣</span>Hitung waktu sebelum dan sesudah menggunakan AI</li><li><span class="icon">4️⃣</span>Bagikan ke tim untuk efek berlipat</li><li><span class="icon">5️⃣</span>Review dan update setiap bulan karena tools AI terus berkembang</li></ul></div>
+    </div>`
+  },
+  // ─── BAB 13 ───────────────────────────────────────────
+  {
+    id:'b13', num:'13', title:'5 Studi Kasus Nyata', short:'Studi Kasus',
+    readTime:12, icon:'📊',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 13</div>
+      <h1 class="ch-h1">5 Studi Kasus Nyata</h1>
+      <p class="ch-sub">Bukti nyata — bukan teori — dari berbagai latar belakang</p>
+      <div class="ch-divider"></div>
+      <div class="case-block">
+        <div class="case-block-top">
+          <div class="case-emoji-box" style="background:rgba(6,214,160,.15)">🍽️</div>
+          <div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--t3);text-transform:uppercase">UMKM</div><div style="font-size:18px;font-weight:700;color:var(--t1)">Bu Sari — Warung Makan Bandung</div></div>
+        </div>
+        <p class="ch-p"><strong>Kondisi Awal:</strong> Bu Sari kesulitan promosi di media sosial. Tidak ada skill desain, tidak ada budget untuk social media specialist. Followers Instagram hanya 200, konten jarang diupdate.</p>
+        <p class="ch-p"><strong>Solusi AI:</strong> ChatGPT untuk 30 hari konten kalender dan caption mingguan. Canva AI untuk desain postingan dalam 10-15 menit. Meta AI untuk template pesan promosi WhatsApp.</p>
+        <div class="case-results-grid"><div class="case-result-item"><div class="cri-label">Followers IG</div><div class="cri-val">200 → 1.800</div></div><div class="case-result-item"><div class="cri-label">Omzet/bulan</div><div class="cri-val">Rp 8 jt → 14 jt</div></div><div class="case-result-item"><div class="cri-label">Order Katering</div><div class="cri-val">Naik 40%</div></div><div class="case-result-item"><div class="cri-label">Waktu Promosi</div><div class="cri-val">1 jam/minggu</div></div></div>
+      </div>
+      <div class="case-block">
+        <div class="case-block-top">
+          <div class="case-emoji-box" style="background:rgba(124,111,247,.15)">✍️</div>
+          <div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--t3);text-transform:uppercase">Freelancer</div><div style="font-size:18px;font-weight:700;color:var(--t1)">Reza — Freelance Content Writer</div></div>
+        </div>
+        <p class="ch-p"><strong>Kondisi Awal:</strong> Menghabiskan 4-6 jam untuk 1 artikel blog berkualitas. Maksimal 8-10 artikel per bulan, penghasilan stagnan di Rp 5 juta.</p>
+        <p class="ch-p"><strong>Workflow AI:</strong> ChatGPT (riset + outline + first draft) → SurferSEO (optimasi SEO) → Grammarly AI (editing) → Perplexity AI (verifikasi fakta)</p>
+        <div class="case-results-grid"><div class="case-result-item"><div class="cri-label">Artikel/bulan</div><div class="cri-val">8 → 25+</div></div><div class="case-result-item"><div class="cri-label">Penghasilan</div><div class="cri-val">Rp 5 jt → 18 jt</div></div><div class="case-result-item"><div class="cri-label">Waktu/artikel</div><div class="cri-val">5 jam → 1,5 jam</div></div><div class="case-result-item"><div class="cri-label">Waktu Capai</div><div class="cri-val">4 Bulan</div></div></div>
+      </div>
+      <div class="case-block">
+        <div class="case-block-top">
+          <div class="case-emoji-box" style="background:rgba(255,209,102,.15)">🎓</div>
+          <div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--t3);text-transform:uppercase">Mahasiswa</div><div style="font-size:18px;font-weight:700;color:var(--t1)">Dinda — Mahasiswi Manajemen Semester 6</div></div>
+        </div>
+        <p class="ch-p"><strong>Kondisi Awal:</strong> Kewalahan tugas kuliah, skripsi baru dimulai, dan persiapan magang secara bersamaan. Sering begadang, IPK 3.2.</p>
+        <p class="ch-p"><strong>Sistem AI:</strong> NotebookLM (belajar interaktif dari materi kuliah) + ChatGPT (tutor + practice soal) + Notion AI (tracking progress skripsi) + Grammarly (tulisan akademik).</p>
+        <div class="case-results-grid"><div class="case-result-item"><div class="cri-label">IPK</div><div class="cri-val">3.2 → 3.7</div></div><div class="case-result-item"><div class="cri-label">Skripsi</div><div class="cri-val">2 bulan lebih cepat</div></div><div class="case-result-item"><div class="cri-label">Waktu Belajar</div><div class="cri-val">Turun 30%</div></div><div class="case-result-item"><div class="cri-label">Bonus</div><div class="cri-val">Lolos magang MNC</div></div></div>
+      </div>
+      <div class="case-block">
+        <div class="case-block-top">
+          <div class="case-emoji-box" style="background:rgba(255,107,157,.15)">🎬</div>
+          <div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--t3);text-transform:uppercase">Content Creator</div><div style="font-size:18px;font-weight:700;color:var(--t1)">Aldi — YouTuber Edukasi Finansial</div></div>
+        </div>
+        <p class="ch-p"><strong>Kondisi Awal:</strong> 15.000 subscribers, produksi 20-25 jam per video, upload hanya 2 video per bulan, growth stagnan.</p>
+        <p class="ch-p"><strong>Production System:</strong> ChatGPT (riset + script + 5 judul alternatif) + Descript (edit video via teks) + Canva AI (thumbnail 15 menit) + ChatGPT (repurposing ke blog, IG, thread X).</p>
+        <div class="case-results-grid"><div class="case-result-item"><div class="cri-label">Subscribers</div><div class="cri-val">15K → 67K</div></div><div class="case-result-item"><div class="cri-label">Upload/bulan</div><div class="cri-val">2 → 5 video</div></div><div class="case-result-item"><div class="cri-label">Produksi/video</div><div class="cri-val">22 jam → 9 jam</div></div><div class="case-result-item"><div class="cri-label">Pendapatan</div><div class="cri-val">Naik 3x lipat</div></div></div>
+      </div>
+      <div class="case-block">
+        <div class="case-block-top">
+          <div class="case-emoji-box" style="background:rgba(6,214,201,.15)">👗</div>
+          <div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--t3);text-transform:uppercase">Pebisnis Online</div><div style="font-size:18px;font-weight:700;color:var(--t1)">Maya — Toko Fashion Tokopedia & Instagram</div></div>
+        </div>
+        <p class="ch-p"><strong>Kondisi Awal:</strong> Kewalahan membalas pesan pelanggan, menulis product description ratusan produk, dan menjaga konten media sosial konsisten.</p>
+        <p class="ch-p"><strong>Sistem AI:</strong> Chatbase (chatbot WA otomatis 80% pertanyaan) + ChatGPT (product description 50 produk dalam 2 jam) + Canva AI + ChatGPT (konten 1 bulan sekaligus).</p>
+        <div class="case-results-grid"><div class="case-result-item"><div class="cri-label">Omzet/bulan</div><div class="cri-val">Rp 25 jt → 42 jt</div></div><div class="case-result-item"><div class="cri-label">Konversi produk</div><div class="cri-val">Naik 25%</div></div><div class="case-result-item"><div class="cri-label">Waktu CS</div><div class="cri-val">Turun 70%</div></div><div class="case-result-item"><div class="cri-label">Waktu Capai</div><div class="cri-val">5 Bulan</div></div></div>
+      </div>
+    </div>`
+  },
+  // ─── BAB 14 ───────────────────────────────────────────
+  {
+    id:'b14', num:'14', title:'Masa Depan AI dan Peluang Besarnya', short:'Masa Depan AI',
+    readTime:9, icon:'🔮',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 14</div>
+      <h1 class="ch-h1">Masa Depan AI dan Peluang Besarnya</h1>
+      <p class="ch-sub">Kita berada di titik paling awal dari kurva eksponensial</p>
+      <div class="ch-divider"></div>
+      <div class="ch-quote">"Jika kamu tidak terkesan dengan AI sekarang, tunggu 3 tahun lagi. Dan jika kamu sudah terkesan sekarang, bayangkan 3 tahun lagi."</div>
+      <h2 class="ch-h2">4 Tren AI yang Akan Membentuk Masa Depan</h2>
+      <div class="ch-box"><div class="box-title blue">🤖 Agentic AI — AI yang Bekerja Sendiri</div><p style="font-size:14px;color:var(--t2);line-height:1.7">AI tidak lagi hanya menjawab pertanyaan, tapi bisa menjalankan tugas multi-langkah secara mandiri — browsing internet, mengakses file, mengirim email, berkoordinasi dengan sistem lain. Bayangkan asisten virtual yang benar-benar mengelola jadwalmu tanpa perlu supervised.</p></div>
+      <div class="ch-box"><div class="box-title blue">👁️ Multimodal AI</div><p style="font-size:14px;color:var(--t2);line-height:1.7">AI yang bisa memproses teks, gambar, suara, dan video secara bersamaan. Kamu bisa menunjuk kamera ke masalah teknis dan AI langsung memberikan solusi.</p></div>
+      <div class="ch-box"><div class="box-title blue">🎯 Hyper-Personalization</div><p style="font-size:14px;color:var(--t2);line-height:1.7">AI yang beradaptasi dengan kebutuhanmu yang sangat spesifik — gaya bahasa, preferensi kerja, konteks bisnis, bahkan cara berpikirmu.</p></div>
+      <div class="ch-box"><div class="box-title blue">🏥 AI Vertikal Spesifik</div><p style="font-size:14px;color:var(--t2);line-height:1.7">AI dokter, AI pengacara, AI arsitek, AI financial advisor. Ini akan memdemokratisasi akses ke keahlian profesional tingkat tinggi.</p></div>
+      <h2 class="ch-h2">Karier Baru di Era AI</h2>
+      <table class="ch-table"><tr><th>Posisi</th><th>Deskripsi</th><th>Potensi</th></tr><tr><td><strong>AI Prompt Engineer</strong></td><td>Spesialis merancang system prompt untuk use case bisnis</td><td>$100K-300K/tahun</td></tr><tr><td><strong>AI Product Manager</strong></td><td>Mengelola pengembangan produk AI</td><td>Sangat dibutuhkan</td></tr><tr><td><strong>AI Ethics Specialist</strong></td><td>Memastikan AI digunakan secara etis dan aman</td><td>Bidang baru yang berkembang</td></tr><tr><td><strong>AI Integration Consultant</strong></td><td>Bantu bisnis integrasikan AI ke workflow yang ada</td><td>Demand tinggi</td></tr><tr><td><strong>Generative AI Content Strategist</strong></td><td>Rancang strategi konten optimal dengan AI</td><td>Peluang besar</td></tr></table>
+      <h2 class="ch-h2">Skills yang Makin Berharga di Era AI</h2>
+      <div class="ch-box green"><div class="box-title green">🏆 Skills yang Tidak Bisa Digantikan AI</div><ul class="ch-list"><li><span class="icon">🧠</span><strong>Berpikir Kritis</strong> — Memverifikasi, menganalisis, dan menilai output AI</li><li><span class="icon">🎨</span><strong>Kreativitas & Imajinasi</strong> — Visi dan konteks yang tidak bisa dihasilkan AI</li><li><span class="icon">❤️</span><strong>Empati & EQ</strong> — Sesuatu yang AI tidak akan pernah benar-benar miliki</li><li><span class="icon">📖</span><strong>Storytelling</strong> — Menyampaikan ide secara compelling ke manusia</li><li><span class="icon">🔄</span><strong>Adaptabilitas</strong> — Terus belajar dan beradaptasi dengan tools baru</li></ul></div>
+      <div class="ch-highlight"><div class="big">Dua tipe manusia di masa depan</div><div class="small">Mereka yang menggunakan AI, dan mereka yang diabaikan oleh AI. Kamu sudah memilih jalur pertama.</div></div>
+    </div>`
+  },
+  // ─── BAB 15 ───────────────────────────────────────────
+  {
+    id:'b15', num:'15', title:'Action Plan 30 Hari Menguasai AI', short:'Action Plan 30 Hari',
+    readTime:12, icon:'📅',
+    render:()=>`
+    <div class="ch-content">
+      <div class="ch-tag">Bab 15 · Penutup</div>
+      <h1 class="ch-h1">Action Plan 30 Hari Menguasai AI</h1>
+      <p class="ch-sub">Dari total pemula menjadi pengguna AI yang produktif dan percaya diri</p>
+      <div class="ch-divider"></div>
+      <div class="ch-box red"><div class="box-title red">⚡ Komitmen</div><p style="font-size:14px;color:var(--t2);line-height:1.7">30 hari ini membutuhkan 30-60 menit per hari yang fokus. Jangan lewati hari, jangan melompat section. Catat progress di jurnal atau Notion. Setelah 30 hari, kamu akan melihat perbedaan dramatis dalam produktivitasmu.</p></div>
+      <div class="week-plan" id="weekPlan"></div>
+      <div class="ch-divider"></div>
+      <div class="ch-highlight" style="margin-top:40px">
+        <div class="big" style="color:var(--gold)">🎉 Selamat!</div>
+        <div class="small" style="font-size:16px;color:var(--t2);margin-top:12px;line-height:1.8">Kamu telah menyelesaikan Panduan AI Premium 2025. Bukan yang paling pintar yang menang di era AI — melainkan yang paling <strong style="color:var(--t1)">ADAPTIF</strong>.<br><br>Sekarang tutup buku ini, buka ChatGPT, dan mulai <strong style="color:var(--a1)">HARI INI</strong>. Jangan tunggu besok.</div>
+      </div>
+    </div>`
+  },
+];
+
+// ════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════
+let currentIdx = 0;
+let readChapters = new Set(JSON.parse(localStorage.getItem('aibook_read') || '[]'));
+
+const weeksData = [
+  {title:'MINGGU 1: Fondasi',sub:'Hari 1–7 · Kenali & Coba AI',color:'#7c6ff7',days:[
+    {n:'H1',t:'Buat akun ChatGPT. Coba 10 pertanyaan berbeda, rasakan perbedaan prompt singkat vs panjang.'},
+    {n:'H2',t:'Gunakan ChatGPT untuk draft email atau pesan profesional nyata yang perlu dikirim hari ini.'},
+    {n:'H3',t:'Buat akun Canva. Gunakan Magic Design untuk membuat 1 post Instagram tentang apapun yang relevan.'},
+    {n:'H4',t:'Gunakan ChatGPT sebagai tutor. Pilih 1 topik yang ingin dipahami lebih dalam.'},
+    {n:'H5',t:'Coba Google Gemini atau Microsoft Copilot. Bandingkan kualitas respons dengan ChatGPT.'},
+    {n:'H6',t:'Buat 1 konten lengkap menggunakan kombinasi ChatGPT + Canva AI.'},
+    {n:'H7',t:'Review: tulis 5 cara konkret AI bisa membantu pekerjaanmu secara spesifik.'},
+  ]},
+  {title:'MINGGU 2: Eksplorasi',sub:'Hari 8–14 · Temukan Use Case Terbaikmu',color:'#06d6c9',days:[
+    {n:'H8',t:'Buat "AI Use Case Map": list 10 tugas rutin, tandai mana yang bisa dibantu AI.'},
+    {n:'H9',t:'Eksperimen prompt engineering dengan framework CRAFT. Tulis 3 versi berbeda, bandingkan hasilnya.'},
+    {n:'H10',t:'Gunakan AI untuk tugas yang paling memakan waktu hari ini. Hitung berapa waktu yang dihemat.'},
+    {n:'H11',t:'Coba Notion AI atau Perplexity AI untuk riset atau manajemen pengetahuan.'},
+    {n:'H12',t:'Buat template prompt pertama yang bisa digunakan berulang untuk tugas rutin.'},
+    {n:'H13',t:'Buat workflow AI sederhana: pilih 1 proses berulang, otomasi dengan 2-3 tool AI.'},
+    {n:'H14',t:'Review: berapa jam total yang dihemat minggu ini? Apa insight terpenting?'},
+  ]},
+  {title:'MINGGU 3: Pendalaman',sub:'Hari 15–21 · Kuasai Skill Spesifik',color:'#ffd166',days:[
+    {n:'H15',t:'Pilih 1 area paling relevan (bisnis/konten/belajar/freelance) dan eksplorasi semua tools AI di bab tersebut.'},
+    {n:'H16',t:'Buat prompt library: kumpulkan 10-20 prompt terbaikmu dalam 1 dokumen yang bisa diakses kapanpun.'},
+    {n:'H17',t:'Coba AI untuk sesuatu yang benar-benar baru — project yang selama ini ditunda karena terasa terlalu berat.'},
+    {n:'H18',t:'Eksperimen content repurposing: 1 konten yang sudah ada → konversi ke 3 format berbeda.'},
+    {n:'H19',t:'Pelajari dan coba minimal 1 AI tool baru yang belum pernah digunakan sebelumnya.'},
+    {n:'H20',t:'Bagikan 1 insight atau pencapaian menggunakan AI di media sosial atau ke 1 orang terdekat.'},
+    {n:'H21',t:'Review: apa skill AI terbesarmu? Apa yang masih perlu ditingkatkan?'},
+  ]},
+  {title:'MINGGU 4: Integrasi',sub:'Hari 22–30 · Jadikan Rutinitas',color:'#ff6b9d',days:[
+    {n:'H22',t:'Design "Morning AI Routine" yang spesifik untuk pekerjaanmu. Coba langsung hari ini.'},
+    {n:'H23',t:'Build AI Workflow System lengkap untuk 1 proses bisnis/kerja utama. Dokumentasikan.'},
+    {n:'H24',t:'Gunakan AI untuk riset dan persiapkan 1 rencana besar: karier, bisnis, atau proyek kreatif.'},
+    {n:'H25',t:'Evaluasi semua tools AI yang sudah dicoba. Pilih 3-5 yang akan jadi stack tetapmu.'},
+    {n:'H26',t:'Ajarkan 1 hal tentang AI yang kamu pelajari ke orang lain (keluarga, teman, kolega).'},
+    {n:'H27',t:'Buat "AI Success Story"-mu sendiri: dokumentasikan hasil nyata yang sudah dicapai dengan AI.'},
+    {n:'H30',t:'🎉 CELEBRASI! Review perjalanan 30 hari, hitung waktu yang dihemat, dan commit untuk terus berkembang!'},
+  ]},
+];
+
+// ════════════════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ════════════════════════════════════════════════════════
+function renderSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  let html = `<div class="nav-section-title">KONTEN BUKU</div>`;
+  chapters.forEach((ch, i) => {
+    const done = readChapters.has(i);
+    const active = i === currentIdx;
+    html += `<button class="nav-item ${active?'active':''} ${done&&!active?'done':''}" onclick="goToChapter(${i})" id="nav${i}">
+      ${ch.num ? `<div class="nav-num">${done&&!active?'✓':ch.num}</div>` : `<div class="nav-num" style="font-size:14px">${ch.icon||'📌'}</div>`}
+      <div class="nav-label">${ch.short}</div>
+    </button>`;
+  });
+  nav.innerHTML = html;
+  updateProgressBar();
+}
+
+function renderMain() {
+  const main = document.getElementById('mainContent');
+  main.innerHTML = chapters.map((ch,i) => `
+    <div class="chapter-view ${i===0?'active':''}" id="view${i}">
+      ${ch.render()}
+      ${i > 0 ? `
+      <div class="ch-nav-bottom">
+        <button class="ch-nav-btn" onclick="goToChapter(${i-1})" ${i===0?'disabled':''}>← ${i>0?chapters[i-1].short:''}</button>
+        <div class="ch-page-info">Bab ${i} / ${chapters.length-1}</div>
+        <button class="ch-nav-btn" onclick="goToChapter(${i+1})" ${i===chapters.length-1?'disabled':''}>
+          ${i<chapters.length-1 ? chapters[i+1].short+' →' : 'Selesai 🎉'}
+        </button>
+      </div>` : ''}
+    </div>
+  `).join('');
+  // Render week plan inside bab 15
+  renderWeekPlan();
+}
+
+function renderWeekPlan() {
+  const el = document.getElementById('weekPlan');
+  if (!el) return;
+  el.innerHTML = weeksData.map((w,wi) => `
+    <div class="week-block" id="wb${wi}">
+      <div class="week-block-header" onclick="toggleWeekBlock(${wi})">
+        <div class="wb-badge" style="background:${w.color}22;color:${w.color}">${wi+1}</div>
+        <div style="flex:1"><div class="wb-title">${w.title}</div><div class="wb-sub">${w.sub}</div></div>
+        <div class="wb-toggle">›</div>
+      </div>
+      <div class="wb-days">
+        ${w.days.map(d=>`<div class="wb-day"><span class="wb-dn">${d.n}</span>${d.t}</div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+  // Open first week
+  document.getElementById('wb0')?.classList.add('open');
+}
+
+function renderTracker() {
+  const t = document.getElementById('readingTracker');
+  t.innerHTML = chapters.slice(1).map((ch,i) => `
+    <button class="rt-dot ${i+1===currentIdx?'active':''}" onclick="goToChapter(${i+1})" title="${ch.short}"></button>
+  `).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════════════
+function goToChapter(idx) {
+  if (idx < 0 || idx >= chapters.length) return;
+  
+  // Mark current as read
+  readChapters.add(currentIdx);
+  localStorage.setItem('aibook_read', JSON.stringify([...readChapters]));
+  
+  // Hide current, show new
+  document.getElementById('view'+currentIdx)?.classList.remove('active');
+  document.getElementById('view'+idx)?.classList.add('active');
+  
+  currentIdx = idx;
+  
+  // Scroll to top
+  window.scrollTo({top:0,behavior:'instant'});
+  document.querySelector('.main').scrollTo({top:0,behavior:'instant'});
+  
+  // Update UI
+  renderSidebar();
+  renderTracker();
+  updateCrumb();
+  updateProgress();
+  
+  // Close mobile sidebar
+  closeSidebar();
+  
+  // Update week plan if in bab 15
+  setTimeout(renderWeekPlan, 100);
+}
+
+function updateCrumb() {
+  const ch = chapters[currentIdx];
+  const el = document.getElementById('crumb');
+  const rt = document.getElementById('readTime');
+  el.innerHTML = `AI Premium · <span>${ch.short}</span>`;
+  rt.textContent = ch.readTime ? `~${ch.readTime} menit baca` : '';
+}
+
+function updateProgressBar() {
+  const done = readChapters.size;
+  const total = chapters.length - 1;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('spFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${Math.min(done,total)} / ${total} bab dibaca`;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function updateProgress() {
+  updateProgressBar();
+  // tracker dots
+  document.querySelectorAll('.rt-dot').forEach((d,i) => {
+    d.classList.toggle('active', i+1 === currentIdx);
+  });
+}
+
+// ════════════════════════════════════════════════════════
+// WEEK TOGGLE
+// ════════════════════════════════════════════════════════
+function toggleWeekBlock(wi) {
+  document.getElementById('wb'+wi)?.classList.toggle('open');
+}
+
+// ════════════════════════════════════════════════════════
+// SIDEBAR MOBILE
+// ════════════════════════════════════════════════════════
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay');
+  sb.classList.toggle('open');
+  ov.classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ════════════════════════════════════════════════════════
+// SETTINGS
+// ════════════════════════════════════════════════════════
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.body.classList.toggle('light', !isDark);
+  document.getElementById('themeBtn').textContent = isDark ? '☀️ Terang' : '🌙 Gelap';
+}
+function setFont(size) {
+  document.body.classList.remove('fs-lg','fs-sm','fs-md');
+  if (size !== 'md') document.body.classList.add('fs-'+size);
+}
+
+// ════════════════════════════════════════════════════════
+// READING MODE
+// ════════════════════════════════════════════════════════
+let rmCurrentIdx = 0;
+
+function openReadMode() {
+  rmCurrentIdx = currentIdx === 0 ? 1 : currentIdx;
+  renderRMContent(rmCurrentIdx);
+  document.getElementById('rmPanel').classList.add('open');
+  document.getElementById('readModeBtn').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeReadMode() {
+  document.getElementById('rmPanel').classList.remove('open');
+  document.getElementById('readModeBtn').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function renderRMContent(idx) {
+  if (idx < 1 || idx >= chapters.length) return;
+  const ch = chapters[idx];
+  const content = document.getElementById('rmContent');
+
+  // Render chapter, strip bottom nav
+  const tmp = document.createElement('div');
+  tmp.innerHTML = ch.render();
+  const navBottom = tmp.querySelector('.ch-nav-bottom');
+  if (navBottom) navBottom.remove();
+  content.innerHTML = tmp.innerHTML;
+
+  // Render week plan if bab 15
+  setTimeout(renderWeekPlan, 50);
+
+  // Update nav buttons
+  const prev = document.getElementById('rmPrev');
+  const next = document.getElementById('rmNext');
+  const info = document.getElementById('rmPageInfo');
+  prev.disabled = (idx <= 1);
+  next.disabled = (idx >= chapters.length - 1);
+  prev.textContent = idx > 1 ? '← ' + chapters[idx-1].short : '← Sebelumnya';
+  next.textContent = idx < chapters.length - 1 ? chapters[idx+1].short + ' →' : '🎉 Selesai';
+  info.textContent = 'Bab ' + idx + ' / ' + (chapters.length - 1);
+
+  // Scroll to top
+  document.getElementById('rmBody').scrollTo({top:0, behavior:'smooth'});
+
+  // Mark as read
+  readChapters.add(idx);
+  localStorage.setItem('aibook_read', JSON.stringify([...readChapters]));
+  renderSidebar();
+}
+
+function rmNavigate(dir) {
+  const next = rmCurrentIdx + dir;
+  if (next < 1 || next >= chapters.length) return;
+  rmCurrentIdx = next;
+  renderRMContent(rmCurrentIdx);
+}
+
+function setRMTheme(theme) {
+  const panel = document.getElementById('rmPanel');
+  ['rm-dark','rm-sepia','rm-paper','rm-night'].forEach(t => panel.classList.remove(t));
+  panel.classList.add('rm-' + theme);
+  ['dark','sepia','paper','night'].forEach(t => {
+    const btn = document.getElementById('rmt-' + t);
+    if (btn) btn.classList.toggle('active', t === theme);
+  });
+}
+
+function setRMFont(size) {
+  const panel = document.getElementById('rmPanel');
+  ['rm-fs-sm','rm-fs-md','rm-fs-lg','rm-fs-xl'].forEach(c => panel.classList.remove(c));
+  panel.classList.add('rm-fs-' + size);
+  document.querySelectorAll('#rmPanel .rm-controls .rm-btn').forEach(btn => {
+    if (['A-','A','A+','A++'].includes(btn.textContent.trim())) {
+      btn.classList.remove('active');
+      const map = {'A-':'sm','A':'md','A+':'lg','A++':'xl'};
+      if (map[btn.textContent.trim()] === size) btn.classList.add('active');
+    }
+  });
+}
+
+function setRMWidth(w) {
+  const panel = document.getElementById('rmPanel');
+  ['rm-w-narrow','rm-w-normal','rm-w-wide'].forEach(c => panel.classList.remove(c));
+  panel.classList.add('rm-w-' + w);
+  document.querySelectorAll('#rmPanel .rm-controls .rm-btn').forEach(btn => {
+    const map = {'⟨⟩':'narrow','⟪⟫':'normal','⟪⟪⟫⟫':'wide'};
+    if (map[btn.textContent.trim()]) {
+      btn.classList.toggle('active', map[btn.textContent.trim()] === w);
+    }
+  });
+}
+
+// ════════════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ════════════════════════════════════════════════════════
+// SCROLL
+// ════════════════════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  const el = document.querySelector('.chapter-view.active .ch-content, .chapter-view.active .cover-page');
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const h = el.scrollHeight;
+  const scrolled = -rect.top + 56;
+  const pct = Math.min(100, Math.max(0, (scrolled / (h - window.innerHeight + 56)) * 100));
+  document.getElementById('progressBar').style.width = pct + '%';
+}, {passive:true});
+
+// ════════════════════════════════════════════════════════
+// KEYBOARD
+// ════════════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const rmOpen = document.getElementById('rmPanel').classList.contains('open');
+  if (rmOpen) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') rmNavigate(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') rmNavigate(-1);
+    if (e.key === 'Escape') closeReadMode();
+  } else {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goToChapter(currentIdx+1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goToChapter(currentIdx-1);
+  }
+});
+
+// ════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderMain();
+  renderSidebar();
+  renderTracker();
+  updateCrumb();
+  
+  // Welcome toast
+  setTimeout(()=> showToast('📖 Selamat datang! Klik "Mode Baca" di topbar untuk pengalaman baca terbaik.'), 800);
+  
+  // Keyboard hint
+  setTimeout(()=> showToast('💡 Tips: Tekan ← → untuk navigasi antar bab. Esc untuk keluar mode baca.'), 5500);
+});
+</script>
+</body>
+</html>
